@@ -27,7 +27,7 @@ tutorial directory lists the names of all of the ETCE Test Directories
 underneath.
 
 ```
-[me@host]$ git clone https://github.com/adjacentlink/python-etce-tutorial
+[etceuser@host]$ git clone https://github.com/adjacentlink/python-etce-tutorial
 Cloning into 'python-etce-tutorial'...
 remote: Enumerating objects: 126, done.
 remote: Counting objects: 100% (126/126), done.
@@ -37,7 +37,7 @@ Receiving objects: 100% (126/126), 107.93 KiB | 0 bytes/s, done.
 Resolving deltas: 100% (69/69), done.
 Checking connectivity... done.
 
-[me@host]$ ls -1 python-etce-tutorial
+[etceuser@host]$ ls -1 python-etce-tutorial
 01.hello_etce
 02.hello_lxc
 03.emane
@@ -49,7 +49,7 @@ scripts
 start_demo.sh
 stop_demo.sh
 
-[me@host]$ etce-test list python-etce-tutorial
+[etceuser@host]$ etce-test list python-etce-tutorial
 01.hello_etce
 02.hello_lxc
 03.emane
@@ -58,11 +58,11 @@ stop_demo.sh
 
 Running with the `-v` (verbose) option and adding a test name prints
 the test's `location` and `description` information. `overlays` prints
-the names of template variables present in the test configuration
-- we'll cover this later.
+the names of template variables present in the test configuration - we'll
+cover this later.
 
 ```
-[me@host]$ etce-test list -v python-etce-tutorial 01.hello_etce
+[etceuser@host]$ etce-test list -v python-etce-tutorial 01.hello_etce
 -------------
 01.hello_etce
 -------------
@@ -83,7 +83,7 @@ An ETCE Test Directory requires two top level configuration files
 `test.xml` and `steps.xml`.
 
 ```
-[me@host]$ tree python-etce-tutorial/01.hello_etce/
+[etceuser@host]$ tree python-etce-tutorial/01.hello_etce/
 python-etce-tutorial/01.hello_etce/
 |__ doc
 |   |__ hostfile
@@ -126,7 +126,71 @@ Demonstration 1 has one step that calls run on a wrapper named
 </steps>
 ```
 
+The `01.hello` Test Directory also contains two sub-directories.
+`doc` is an ETCE reserved name for a Test Directory subdirectory to
+store documents that are not treated as test configuration.  More
+precisely, ETCE does not treat files in doc as template configuration
+files for generating configuration files for multiple nodes.
+
+`localhost` is a host subdirectory and contains configuration files
+for applications that run on the test participant `localhost` node.
+It contains one file, `hosts.args`, which, we'll see, is associated
+with the `utils.hello` wrapper named in `steps.xml`.
+
 ## Activity 3 - Run The Demo
 
+The top level tutorial directory contains a `start-demo.sh` script
+for running the demos. We'll use this script initially as it calls
+2 or 3 different applications in the correct order. Later, we'll
+invoke the commands separately.
+
+```
+[etceuser@host]$ cd python-etce-tutorial
+
+[etceuser@host]$ ./start_demo.sh -h
+usage: start_demo.sh [-e ENVFILE] [-p SSHPORT] [-k SSHKEYFILE] SSHUSER DEMODIR
+```
+
+The script requires two parameters. SSHUSER names the user
+account to use to connect to the test's hosts via SSH to run
+the test applications. DEMODIR is the test directory to execute.
+
+Demonstration 1 executes on `localhost` only and does not invoke
+any privileged applications, so use your user name (in place
+of `etceuser`).
+
+```
+[etceuser@host]$ ./start_demo.sh etceuser 01.hello_etce
+sshuser=etceuser
+demodir=01.hello_etce
+
+Checking ssh connections on port 22 ...
+host
+
+TestCollection:
+  01.hello_etce
+
+Enter passphrase for /home/etceuser/.ssh/id_rsa:
+===============
+BEGIN "01.hello_etce" trial 1
+Skipping host "localhost". Source and destination are the same.
+Trial Start Time: 2019-05-09T16:01:20
+----------
+testprepper run 2019-05-09T16:01:20 data/etcedemo-01.hello_etce-20190509T160038/template data/etcedemo-01.hello_etce-20190509T160038/data
+[localhost]
+[localhost] Publishing 01.hello_etce to /tmp/etce/current_test
+----------
+step: say.hello 2019-05-09T16:01:20 data/etcedemo-01.hello_etce-20190509T160038/data
+[localhost] /bin/echo "Hello ETCE!"
+trial time: 0000001
+----------
+Collecting "01.hello_etce" results.
+Skipping host "localhost". Source and destination are the same.
+----------
+END "01.hello_etce" trial 1
+===============
+Result Directories:
+        /tmp/etce/data/etcedemo-01.hello_etce-20190509T160038
+```            
 
 ## Activity 4 - Examine the Output
