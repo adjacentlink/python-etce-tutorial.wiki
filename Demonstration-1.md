@@ -4,16 +4,16 @@ Demonstration 1 contains a simple example of an ETCE Test
 Directory. We'll use it to show the basic ETCE workflow and to
 introduce these main ideas:
 
-* An *ETCE Test* defines the way a sequence of applications is executed
+* An **ETCE Test** defines the way a sequence of applications is executed
 on a set of hosts. In an EMANE context, an ETCE Test corresponds to an
 EMANE emulation.
-* An ETCE Test is defined in an *ETCE Test Directory* - a directory of
+* An ETCE Test is defined in an **ETCE Test Directory** - a directory of
 application configurations organized by host that includes `test.xml`
 and `steps.xml` ETCE files.
 * The `etce-test` application operates on ETCE Test Directories - to
 list and execute the underlying Tests.
 * Executing a Test results in configurations and outputs written in a
-structured way to the *ETCE Work Directory*.
+structured way to the **ETCE Work Directory**.
 
 To learn to use ETCE really means to learn how to create ETCE Test
 Directories, how to use etce-test and how to navigate ETCE Work
