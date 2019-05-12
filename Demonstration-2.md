@@ -20,27 +20,26 @@ the hosts are real, virtual, local or remote, if ETCE can connect to
 the target user account via public key authentication, it can use the
 host in tests.
 
-While ETCE was initially developed on a rack of physical servers, the
-more recent evolution of multi-CPU systems means that ETCE can
-orchestrate relatively complex EMANE emulations of several dozen
-nodes, even on a single machine. Obviously virtualization is the key
-to this, and light-weight LXC containers are a favorite option.
+The evolution of servers towards architectures containg dozens of CPUs
+means that ETCE can orchestrate relatively complex EMANE emulations on
+a single machine or two. Obviously virtualization is the key to this,
+and light-weight LXC containers are a favorite option.
 
 `etce-lxc` eases the task of setting up LXC networks. Given a self-contained
 **LXC Plan File**, `etce-lxc`:
 
-    * Generates LXC version appropriate lxc.container.conf style
-      configuration files from templates for multiple containers,
-      optionally situated on multiple physical hosts.
-    * Generates an init script run by the containers on startup.
-      For ETCE, this invariably means starting an `sshd` instance.
-    * Creates operating directories for each container in the
-      ETCE Working Directory (under `lxcroot`).
-    * Runs `lxc-execute` to start the containers and creates
-      the Linux Bridges to interconnect them. Bridges are
-      named in the Plan File, explicity or implicitly
-    * Optionally populates /etc/hosts with Plan File marked interface
-      addresses and host names.
+* Generates LXC version appropriate `lxc.container.conf` style
+  configuration files from templates for multiple containers,
+  optionally situated on multiple physical hosts.
+* Generates an init script run by each container on startup.
+  For ETCE, this invariably means starting an `sshd` instance.
+* Creates operating directories for each container in the
+  ETCE Working Directory (under `lxcroot`).
+* Runs `lxc-execute` to start the containers and creates
+  the Linux Bridges to interconnect them. Bridges are
+  named in the Plan File, explicity or implicitly
+* Optionally populates `/etc/hosts` with Plan File marked interface
+  addresses and host names.
 
 Demonstration 2 is contained in the `02.hello_lxc` subdirectory. The
 LXC Plan File for the demo is `02.hello_lxc/doc/lxcplan.xml`:
