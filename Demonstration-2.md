@@ -57,7 +57,7 @@ The corresponding LXC Plan File is `02.hello_lxc/doc/lxcplan.xml`:
   <hosts>
     <host hostname="localhost">
       <bridges>
-        <bridge name="br.ctl" persistent="false">
+        <bridge name="br.ctl">
           <ipaddress>
             <ipv4>10.76.0.200/16</ipv4>
           </ipaddress>
@@ -175,6 +175,7 @@ container.
 ```
 [etceuser@host]$ ls /tmp/etce/lxcroot
 etce.lxc.lock  node-001  node-002
+
 [etceuser@host]$ tree /tmp/etce/lxcroot/node-001
 /tmp/etce/lxcroot/node-001
 |__ config
@@ -186,7 +187,15 @@ etce.lxc.lock  node-001  node-002
     |__ log
     |__ run
         |__ sshd.pid
+```
 
+The contents of the `config` file come directly
+from the XML values with the templates filled in. Notice,
+for example, the values for `lxc.utsname` or `lxc.network.ipv4`
+that are generated in the context of `lxc_index=1` and
+`lxc_name=node-001`:
+
+```
 [etceuser@host]$ cat /tmp/etce/lxcroot/node-001/config
 lxc.utsname=node-001
 lxc.tty=1
@@ -206,7 +215,32 @@ lxc.network.link=br.ctl
 # loopback interface
 lxc.network.type=empty
 lxc.network.flags=up
+```
 
+Comparing the Plan File to the resulting configuration, there are
+a couple important particulars to emphasize:
+
+1. `lxc.utsname` is not explicitly mentioned in the LXC Plan but it is
+   important enough to be *required*.  Accordingly, ETCE automatically
+   sets this value from the (required) `lxc_name` container attribute.
+2. Similarly, for the first configured network interface, the
+   `lxc.network.link` value comes from the required interface `bridge`
+   attribute; the Plan schema makes this a required value also. In our
+   example, `br.ctl` is one of the bridges listed in the Plan
+   `bridges` section.  However, this is not necessary. A new interface
+   may introduce a new bridge by name. ETCE keeps track of these and
+   instantiates them.  Across containers, interfaces that name the
+   same bridge value are connected to the same bridge - by virtue of
+   this mechanism.
+3. ETCE added the loopback interface automatically. This is almost
+   always desired so ETCE eliminates the need to configure it
+   manually.
+
+`etce-lxc` also generates `init.sh`. It's contents from the LXC Plan
+`initscript` section verbatim but with the `lxc_directory` value filled
+in for `node-001` as `/tmp/etce/lxcroot/node-001`:
+
+```
 [etceuser@host]$ cat /tmp/etce/lxcroot/node-001/init.sh
 #!/bin/bash
 # make node for tun device
@@ -214,6 +248,17 @@ mkdir /dev/net
 mknod /dev/net/tun c 10 200
 pidfile="/tmp/etce/lxcroot/node-001/var/run/sshd.pid"
 /usr/sbin/sshd -o "PidFile=$pidfile" -o "PermitRootLogin=yes" -o "PasswordAuthentication=no"
+```
+
+Go ahead and run `etce-lxc stop` to tear down the network (if
+you examine stop_demo.sh you'll see that this is the only command it
+runs):
+
+```
+[etceuser@host]$ sudo etce-lxc stop
+lxc-stop -n node-001 -k &> /dev/null
+lxc-stop -n node-002 -k &> /dev/null
+Bringing down bridge: br.ctl
 ```
 
 
