@@ -10,7 +10,7 @@ File** for creating networks of LXC containers and [Linux
 bridges](https://wiki.linuxfoundation.org/networking/bridge). The LXC
 Plan File leverages [mako](https://www.makotemplates.org/) templates
 for compactly parametrizing configuration values that vary across
-multiple containers.
+containers.
 
 2. Many Wrappers expose configuration parameters that can be
 conveniently set at run time.  We'll use `etce-wrapper` to look at the
@@ -59,7 +59,7 @@ The corresponding LXC Plan File is `02.hello_lxc/doc/lxcplan.xml`:
       <bridges>
         <bridge name="br.ctl" persistent="false">
           <ipaddress>
-            <ipv4>10.76.0.200/24</ipv4>
+            <ipv4>10.76.0.200/16</ipv4>
           </ipaddress>
         </bridge>
       </bridges>
@@ -118,6 +118,36 @@ as those discussed in the `lxc.container.conf` man page for general
 and network container configuration. The third section, `initscript`,
 holds the shell script run by the container on launch.
 
+An integral part of the LXC Plan File are the attributes
+with text fields demarcated by a dollar sign and squiggly braces - 
+`10.76.0.${lxc_index}/16`, for example. These fields are
+mako template strings. The text they enclose is interpreted
+as Python code and is evaluated by the template engine. The
+resulting text replaces the marked string. The Python code
+is evaluated in the context of a set of name/value pairs
+which changes for each container. In this way, multiple
+container configurations are generated from the same XML
+snippet.
+
+The template context is driven by the `container` element attributes
+`lxc_name` and `lxc_indices`. `etce-lxc` generates one set of
+container configuration per index value specified in
+`lxc_indices`. For each context, these variables are available for
+substitution into the template strings:
+
+|Name         |Value                    |
+|-------------|-------------------------|
+| `lxc_index` | The current index value. |
+| `lxc_name`  | The value of the `lxc_name` attribute with `lxc_index` already substituted. |
+| `lxc_directory ` | The absolute path to a container specific configuration directory. This path is built as *ETCE_WORKING_DIRECTORY/lxcroot/index*. |
+
+Two items to note. First, although our current LXC Plan File has one
+`container` element, multiple are permitted. `etce-lxc` requires the
+`lxc_indices` values to be unique across all `container` elements and
+will reject a Plan File where this rule is violated. Second, the
+fields listed above are the ones reserved by ETCE for template
+substitution. Users may also specify substitution fields within the
+`container` definition.  We'll see examples of this later.
 
 
 ```
