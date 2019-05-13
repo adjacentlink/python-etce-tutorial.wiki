@@ -3,9 +3,14 @@
 Demonstration 2 builds on the single step test sequence from the
 previous demo:
 
-1. We'll run the test on two LXC containers instead of the local
-host. To do so, we'll introduce `etce-lxc` and the **ETCE LXC Plan File**
-for creating networks of LXC containers and Linux bridges.
+1. We'll run the test on two [LXC
+containers](https://linuxcontainers.org/) instead of the local
+host. To do so, we'll introduce `etce-lxc` and the **ETCE LXC Plan
+File** for creating networks of LXC containers and [Linux
+bridges](https://wiki.linuxfoundation.org/networking/bridge). The LXC
+Plan File leverages [mako](https://www.makotemplates.org/) templates
+for compactly parametrizing configuration values that vary across
+multiple containers.
 
 2. Many Wrappers expose configuration parameters that can be
 conveniently set at run time.  We'll use `etce-wrapper` to look at the
@@ -13,7 +18,7 @@ conveniently set at run time.  We'll use `etce-wrapper` to look at the
 `steps.xml` or with a separate **ETCE Configuration File**.
 
 
-## Activity 1 - Launch The Network
+## Activity 1 - Automating LXC Containers
 
 ETCE executes applications on test hosts over SSH. No matter whether
 the hosts are real, virtual, local or remote, if ETCE can connect to
@@ -25,13 +30,13 @@ means that ETCE can orchestrate relatively complex EMANE emulations on
 a single machine or two. Obviously virtualization is the key to this,
 and light-weight LXC containers are a favorite option.
 
-`etce-lxc` eases the task of setting up LXC networks. Given a self-contained
-**LXC Plan File**, `etce-lxc`:
+`etce-lxc` eases the task of setting up LXC networks. Given a
+self-contained **LXC Plan File**, `etce-lxc`:
 
 * Generates LXC version appropriate `lxc.container.conf` style
   configuration files from templates for multiple containers,
   optionally situated on multiple physical hosts.
-* Generates an init script run by each container on startup.
+* Generates an `init` script run by each container on startup.
   For ETCE, this invariably means starting an `sshd` instance.
 * Creates operating directories for each container in the
   ETCE Working Directory (under `lxcroot`).
@@ -41,8 +46,12 @@ and light-weight LXC containers are a favorite option.
 * Optionally populates `/etc/hosts` with Plan File marked interface
   addresses and host names.
 
-Demonstration 2 is contained in the `02.hello_lxc` subdirectory. The
-LXC Plan File for the demo is `02.hello_lxc/doc/lxcplan.xml`:
+Demonstration 2 (contained in the `02.hello_lxc` subdirectory of the
+tutorial) runs on this network:
+
+![demo2-network](https://github.com/adjacentlink/python-etce-tutorial.wiki/img/demo2-network.png)
+
+The corresponding LXC Plan File is `02.hello_lxc/doc/lxcplan.xml`:
 
 ```XML
 <lxcplan>
@@ -91,11 +100,17 @@ pidfile="${lxc_directory}/var/run/sshd.pid"
 
 The `hosts` element contains one or more `host` children. Each `host`
 corresponds to an available compute resource, typically a physical
-server, that will run the bridges and containers defined underneath.
+server, where the bridges and containers defined underneath will run.
+In this case, on `localhost`, your local machine.
 
-The bridges section explicitly names Linux Bridges that will be
+The bridges section names Linux Bridges that will be
 created on the host, along with an optional IP Address.
 
+The `containers` section contains three subsections. The first two,
+`parameters` and `interfaces`, lists the parameters that are used for
+generating the container configuration file. The variables named here
+are the same as those discussed in the `lxc.container.conf` man page
+for general and network configuration.
 
 ```
 [etceuser@host]$ ls /tmp/etce/lxcroot
@@ -112,6 +127,7 @@ etce.lxc.lock  node-001  node-002
     |__ run
         |__ sshd.pid
 ```
+
 
 ```
 [etceuser@host]$ cat /tmp/etce/lxcroot/node-001/config
@@ -141,6 +157,7 @@ mknod /dev/net/tun c 10 200
 pidfile="/tmp/etce/lxcroot/node-001/var/run/sshd.pid"
 /usr/sbin/sshd -o "PidFile=$pidfile" -o "PermitRootLogin=yes" -o "PasswordAuthentication=no"
 ```
+
 
 ## Activity 2 - Setting Wrapper Parameters
 
