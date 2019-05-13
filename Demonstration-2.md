@@ -135,10 +135,10 @@ container configuration per index value specified in
 `lxc_indices`. For each context, these variables are available for
 substitution into the template strings:
 
-|Name         |Value                    |
-|-------------|-------------------------|
-| `lxc_index` | The current index value. |
-| `lxc_name`  | The value of the `lxc_name` attribute with `lxc_index` already substituted. |
+|Name              |Value                     |
+|------------------|--------------------------|
+| `lxc_index`      | The current index value. |
+| `lxc_name`       | The value of the `lxc_name` attribute with `lxc_index` already substituted. |
 | `lxc_directory ` | The absolute path to a container specific configuration directory. This path is built as *ETCE_WORKING_DIRECTORY/lxcroot/index*. |
 
 Two items to note. First, although our current LXC Plan File has one
