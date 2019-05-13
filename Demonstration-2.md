@@ -67,9 +67,10 @@ The corresponding LXC Plan File is `02.hello_lxc/doc/lxcplan.xml`:
       <containers>
         <container lxc_name="node-${'%03d' % lxc_index}" lxc_indices="1-2">
           <parameters>
-            <parameter name="lxc.console" value="none"/>
             <parameter name="lxc.tty" value="1"/>
             <parameter name="lxc.pts" value="128"/>
+            <parameter name="lxc.console" value="none"/>
+            <parameter name="lxc.mount.auto" value="proc sys cgroup"/>
           </parameters>
           <interfaces>
             <interface bridge="br.ctl">
@@ -135,11 +136,11 @@ container configuration per index value specified in
 `lxc_indices`. For each context, these variables are available for
 substitution into the template strings:
 
-|Name              |Value                     |
-|------------------|--------------------------|
-| `lxc_index`      | The current index value. |
-| `lxc_name`       | The value of the `lxc_name` attribute with `lxc_index` already substituted. |
-| `lxc_directory ` | The absolute path to a container specific configuration directory. This path is built as *ETCE_WORKING_DIRECTORY/lxcroot/index*. |
+|Name             |Value                     |
+|-----------------|--------------------------|
+| `lxc_index`     | The current index value. |
+| `lxc_name`      | The value of the `lxc_name` attribute with `lxc_index` already substituted. |
+| `lxc_directory` | The absolute path to a container specific configuration directory. This path is built as *ETCE_WORKING_DIRECTORY/lxcroot/index*. |
 
 Two items to note. First, although our current LXC Plan File has one
 `container` element, multiple are permitted. `etce-lxc` requires the
@@ -149,6 +150,27 @@ fields listed above are the ones reserved by ETCE for template
 substitution. Users may also specify substitution fields within the
 `container` definition.  We'll see examples of this later.
 
+The `start_demo.sh` script runs ETCE applications in sequence to start
+the containers, check the SSH connection and run the test.  For now,
+let's run `etce-lxc` in isolation to start the containers and examine
+the generated output:
+
+```
+[etceuser@host]$ cd python-etce-tutorial
+
+[etceuser@host]$ sudo etce-lxc start 02.hello_lxc/doc/lxcplan.xml
+Bringing up bridge: br.ctl
+lxc-execute -f /tmp/etce/lxcroot/node-001/config  -n node-001 -o /tmp/etce/lxcroot/node-001/log -- /tmp/etce/lxcroot/node-001/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-002/config  -n node-002 -o /tmp/etce/lxcroot/node-002/log -- /tmp/etce/lxcroot/node-002/init.sh 2> /dev/null &
+```
+
+The shell capture shows ETCE starting the bridge `br.ctl` and the two
+containers `node-001` and `node-002`. `etce-lxc` works in the
+`lxcroot` subdirectory of the ETCE Working Directory. The `config` and
+`init.sh` files passed to each `lxc-execute` call are the container
+specific LXC configuration and init script generated from the Plan
+File. `etce-lxc` creates a subdirectory in `lxcroot` for each
+container.
 
 ```
 [etceuser@host]$ ls /tmp/etce/lxcroot
@@ -164,15 +186,13 @@ etce.lxc.lock  node-001  node-002
     |__ log
     |__ run
         |__ sshd.pid
-```
 
-
-```
 [etceuser@host]$ cat /tmp/etce/lxcroot/node-001/config
 lxc.utsname=node-001
-lxc.console=none
 lxc.tty=1
 lxc.pts=128
+lxc.console=none
+lxc.mount.auto=proc sys cgroup
 
 # br.ctl interface
 lxc.network.type=veth
