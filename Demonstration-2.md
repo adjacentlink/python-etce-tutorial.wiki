@@ -49,7 +49,7 @@ self-contained **LXC Plan File**, `etce-lxc`:
 Demonstration 2 (contained in the `02.hello_lxc` subdirectory of the
 tutorial) runs on this network:
 
-![demo2-network](https://github.com/adjacentlink/python-etce-tutorial.wiki/img/demo2-network.png)
+![demo2-network](https://github.com/adjacentlink/python-etce-tutorial/wiki/img/demo2-network.png)
 
 The corresponding LXC Plan File is `02.hello_lxc/doc/lxcplan.xml`:
 
@@ -111,6 +111,8 @@ The `containers` section contains three subsections. The first two,
 generating the container configuration file. The variables named here
 are the same as those discussed in the `lxc.container.conf` man page
 for general and network configuration.
+
+
 
 ```
 [etceuser@host]$ ls /tmp/etce/lxcroot
