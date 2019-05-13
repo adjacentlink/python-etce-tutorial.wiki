@@ -41,9 +41,8 @@ self-contained **LXC Plan File**, `etce-lxc`:
 * Creates operating directories for each container in the
   ETCE Working Directory (under `lxcroot`).
 * Runs `lxc-execute` to start the containers and creates
-  the Linux Bridges to interconnect them. Bridges are
-  named in the Plan File, explicity or implicitly
-* Optionally populates `/etc/hosts` with Plan File marked interface
+  the Linux Bridges to interconnect them.
+* Optionally populates `/etc/hosts` with Plan File interface
   addresses and host names.
 
 Demonstration 2 (contained in the `02.hello_lxc` subdirectory of the
@@ -99,18 +98,25 @@ pidfile="${lxc_directory}/var/run/sshd.pid"
 ```
 
 The `hosts` element contains one or more `host` children. Each `host`
-corresponds to an available compute resource, typically a physical
-server, where the bridges and containers defined underneath will run.
-In this case, on `localhost`, your local machine.
+corresponds to the host machine where the bridges and containers
+defined underneath will run - in this case on `localhost`.
 
-The bridges section names Linux Bridges that will be
-created on the host, along with an optional IP Address.
+The bridges section names Linux Bridges that will be created on the
+host, along with their IP address assignment.  The bridges section is
+especially for bridges that require an IP assignment in your
+test. This will be the case for bridges used to communicate from
+the host to the containers. In this demo, `etce-test` makes SSH
+connections to the containers over `br.ctl`. Later we'll demonstrate
+that bridges can also be created implicitly by naming them in the
+container configuration.
 
-The `containers` section contains three subsections. The first two,
-`parameters` and `interfaces`, lists the parameters that are used for
-generating the container configuration file. The variables named here
-are the same as those discussed in the `lxc.container.conf` man page
-for general and network configuration.
+Container configuration is generated from the `containers`
+section. Each `container` element has three children. The first two,
+`parameters` and `interfaces`, lists the parameters used to generate
+the container configuration files. The items named here are the same
+as those discussed in the `lxc.container.conf` man page for general
+and network container configuration. The third section, `initscript`,
+holds the shell script run by the container on launch.
 
 
 
