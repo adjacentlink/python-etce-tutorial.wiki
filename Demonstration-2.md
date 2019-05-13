@@ -262,8 +262,123 @@ Bringing down bridge: br.ctl
 ```
 
 
-## Activity 2 - Setting Wrapper Parameters
+## Activity 2 - Wrapper Parameters
 
+ETCE Wrappers have been mentioned several times. A Wrapper is a
+dynamically loaded and instantiated Python object that controls the
+specifics of configuring, starting and stopping a specific application
+(the *wrapped* application) in ETCE. Writing a new Wrapper extends
+ETCE to control a new application. An ETCE Test is essentially a
+sequenced invocation of Wrappers.
+
+Writing a Test does not *require* writing new Wrappers though. The
+`etce-wrapper` application lets users list the names of installed
+wrappers:
+
+```
+[etceuser@host]$ etce-wrapper list
+emane.emane
+emane.emanecommand
+emane.emaneeventd
+emane.emaneeventservice
+emane.emaneeventtdmaschedule
+emane.emanephyinit
+emane.emaneshsnapshot
+emane.emanetransportd
+emane.otapublisher
+lte.srsenbemane
+lte.srsepcemane
+lte.srsmbmsemane
+lte.srsueemane
+ostatistic.ostatisticsnapshot
+otestpoint.otestpointbroker
+otestpoint.otestpointd
+otestpoint.otestpointrecorder
+utils.arpcache
+utils.ethtool
+utils.gpsd
+utils.hello
+utils.ifconfig
+utils.igmpbridge
+utils.ip
+utils.iperfclient
+utils.iperfserver
+utils.mgen
+utils.nrlsmf
+utils.olsrd
+utils.ospfd
+utils.ovsctl
+utils.ovsdbserver
+utils.ovsvswitchd
+utils.ripd
+utils.sleepwait
+utils.smcrouted
+utils.sysctlutil
+utils.top
+utils.zebra
+```
+
+Add the Wrapper name and the verbose flag (-v) to print details
+about a specific Wrapper:
+
+```
+[etceuser@host]$ etce-wrapper list -v utils.hello
+-----------
+utils.hello
+-----------
+path:
+  /opt/etce/wrappers
+description:
+
+    Demo wrapper that prints "Greeting Recipient!", where 'Greeting'
+    is specified by the greeting argument and 'Recipient' is specified
+    in the hello.args input file. Set the 'verbose' argument to
+    true for a longer greeting.
+
+input file name:
+        hello.args
+output file name:
+        hello.log
+arguments:
+        greeting
+                Greeting to use to address recipient.
+                default: Hello
+        verbose
+                Set to true for a longer greeting.
+                default: False                                                 
+```
+
+The printout shares a few items:
+
+| Section          | Description |
+|------------------|-------------|
+| path             | The path to the Wrapper location. `/opt/etce/wrappers` by default |
+| description      | A short description of the Wrapper |
+| input file name  | The Wrapper's input file. |
+| output file name | The name of a file produced by the Wrapper - often a log file. |
+| arguments        | Input arguments recognized by the Wrapper to control behavior. |
+
+The meanings of the *path* and *description* fields are clear
+enough. The *output file name* is typically a log file produced by the
+application. It is written to the host's subdirectory in the test
+output directory (by default under `/tmp/etce/data` as discussed in
+the previous demo). The *input file name* and *arguments* require more
+explanation.
+
+All Wrappers provide an *input file name*. During a test step, when a
+Wrapper is prompted to run, it checks for the presence of the input
+file as a trigger to start the wrapped application.  The input file is
+often the configuration file accepted by the wrapped
+application. However, this is not necessary. Wrappers require an input
+file even when the wrapped application doesn't recognize one. In these
+cases, the input file may contain information consumed by the
+Wrapper. Or, the file may simply be an empty file to trigger execution
+(by convention, input filenames that end with `.flag` signal this
+case). This behavior is important to understand in writing ETCE Tests
+as it provides a way to restrict application execution to a subset of
+nodes simply by selectively placing input files within the host
+subdirectories of the Test Directory. We'll return to this point in
+later demonstrations.
 
 ## Activity 3 - Run The Demo
 
