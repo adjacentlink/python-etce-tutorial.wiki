@@ -410,6 +410,66 @@ Let's see how this works.
 
 ## Activity 3 - Run The Demo
 
+The `utils.hello` Wrapper's role in life is to print a greeting -
+"Hello ETCE!" by default - to standard output and to the Wrapper
+output file. Demonstration 1 runs `utils.hello` in its default
+configuration.
+
+Armed now with detailed information about `utils.hello`, we'll run the
+Wrapper again and manipulate its output via its arguments and input
+file. Here is the Wrapper description again:
+
+```
+description:
+
+    Demo wrapper that prints "Greeting Recipient!", where 'Greeting'
+    is specified by the greeting argument and 'Recipient' is specified
+    in the hello.args input file. Set the 'verbose' argument to
+    true for a longer greeting.
+```
+
+As this demonstration runs on two hosts, node-001 and node-002 (our two
+LXC containers), we'll require customized greetings for both. We do
+so by specifying different recipients in the input files:
+
+```
+[etceuser@host]$ cat 02.hello_lxc/node-001/hello.args
+ETCE node-001
+
+[etceuser@host]$ cat 02.hello_lxc/node-002/hello.args
+ETCE node-002
+```
+
+There are also two Wrapper arguments to play with and we'll set both.
+`utils.hello` arguments do not fit neatly into the two argument
+categories we discussed in the previous section. Nevertheless, we'll
+demonstrate both vectors for argument passing by setting one in
+`steps.xml` and the other in a Configuration File:
+
+```
+[etceuser@host]$ cat 02.hello_lxc/steps.xml
+<steps>
+  <step name="say.hello">
+    <run wrapper="utils.hello">
+      <arg name="greeting" value="Hi ya"/>
+    </run>
+  </step>
+</steps>
+
+[etceuser@host]$ cat config/config-hello-verbose.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<testconfiguration>
+  <wrapper name="utils.hello">
+    <arg name="verbose" value="True"/>
+  </wrapper>
+</testconfiguration>     
+```
+
+Run the demonstration with `start_demo.sh`, passing in the
+Configuration File using the `-c` option. As for the first demo, this
+one does not require privileged execution; substitute your user name
+for `etceuser` as the `SSHUSER` parameter.
+
 ```
 [etceuser@host]$ ./start_demo.sh -c config/config-hello-verbose.xml etceuser 02.hello_lxc
 configfile=config/config-hello-verbose.xml
@@ -452,5 +512,3 @@ Result Directories:
         /tmp/etce/data/etcedemo-02.hello_lxc-20190513T200018
 ```
 
-
-## Activity 4 - Examine The Output
