@@ -381,16 +381,16 @@ subdirectories of the Test Directory. We'll return to this point in
 later demonstrations.
 
 *arguments* are the configuration items Wrappers expose to control the
-way the wrapped application runs. They tend to fall loosely into two
+way the wrapped application runs. They tend to fall into two
 categories. Some arguments control behavior that varies between tests
-but tends to be fixed for a given test. Several Wrappers have a
-`daemonize` argument that falls into this category. `daemonize`
-controls whether the wrapped application runs as a Linux daemon.
-Wrappers that run daemons return immediately, otherwise they block
-until the application completes. Depending on the test scenario,
-there will only be one correct setting for `daemonize`. In the other
-group are arguments the user may want to manipulate at runtime on
-a test by test basis. Log level is a common example.
+but is fixed for a given test. Several Wrappers have a `daemonize`
+argument that belongs to this category. `daemonize` controls whether
+the wrapped application runs as a Linux daemon.  Wrappers that run
+daemons return immediately, otherwise they block until the application
+completes. Depending on the test scenario, there is only one correct
+setting for `daemonize`. In the other group are arguments the user may
+want to manipulate at runtime on a trial by trial basis. Log level is
+a common example.
 
 The distinction between the two categories points to a inherent
 headache in testing. Tests are defined by a large number of input
@@ -415,9 +415,9 @@ The `utils.hello` Wrapper's role in life is to print a greeting -
 output file. Demonstration 1 runs `utils.hello` in its default
 configuration.
 
-Armed now with detailed information about `utils.hello`, we'll run the
-Wrapper again and manipulate its output via its arguments and input
-file. Here is the Wrapper description again:
+Armed now with detailed information about `utils.hello`, we'll run it
+again and manipulate its output via its arguments and input file. Here
+is the Wrapper description again:
 
 ```
 description:
@@ -428,9 +428,9 @@ description:
     true for a longer greeting.
 ```
 
-As this demonstration runs on two hosts, node-001 and node-002 (our two
-LXC containers), we'll require customized greetings for both. We do
-so by specifying different recipients in the input files:
+As this demonstration runs on two hosts, node-001 and node-002 (our
+two LXC containers), we'll configure for customized greetings by
+specifying different recipients in the input files:
 
 ```
 [etceuser@host]$ cat 02.hello_lxc/node-001/hello.args
@@ -440,14 +440,15 @@ ETCE node-001
 ETCE node-002
 ```
 
-There are also two Wrapper arguments to play with and we'll set both.
+There are also two Wrapper arguments to play with. We'll set both.
 `utils.hello` arguments do not fit neatly into the two argument
-categories we discussed in the previous section. Nevertheless, we'll
-demonstrate both vectors for argument passing by setting one in
-`steps.xml` and the other in a Configuration File:
+categories discussed above. Nevertheless, we'll demonstrate both
+vectors for argument passing by setting one in `steps.xml` and the
+other in a Configuration File:
 
 ```
 [etceuser@host]$ cat 02.hello_lxc/steps.xml
+<?xml version="1.0" encoding="UTF-8"?>
 <steps>
   <step name="say.hello">
     <run wrapper="utils.hello">
@@ -512,3 +513,34 @@ Result Directories:
         /tmp/etce/data/etcedemo-02.hello_lxc-20190513T200018
 ```
 
+The `say.hello` step shows the result of our customizations:
+
+```
+step: say.hello 2019-05-13T20:01:00 data/etcedemo-02.hello_lxc-20190513T200018/data
+[node-002] /bin/echo "Hi ya ETCE node-002! How ya doing?"
+[node-001] /bin/echo "Hi ya ETCE node-001! How ya doing?"
+```
+
+1. "Hello" changed to "Hi ya" - `steps.xml`
+2. "node-001" and "node-002" specific greetings - `hello.args`
+3. An extra "How ya doing?" - `config/config-hello-verbose.xml`
+
+The output files show the same results:
+
+```
+[etceuser@host]$ cat /tmp/etce/data/etcedemo-02.hello_lxc-20190513T200018/data/node-001/hello.log
+Hi ya ETCE node-001! How ya doing?
+
+[etceuser@host]$ cat /tmp/etce/data/etcedemo-02.hello_lxc-20190513T200018/data/node-002/hello.log
+Hi ya ETCE node-002! How ya doing?
+```
+
+In the case that a Wrapper argument is set in `steps.xml` and in
+the Configuration File, the Configuration File value wins. This
+is left as a reader exercise.
+
+Stop the demo before going on.
+
+```
+[etceuser@host]$ ./stop_demo.sh
+```
