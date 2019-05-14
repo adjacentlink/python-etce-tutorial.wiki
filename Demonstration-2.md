@@ -12,23 +12,22 @@ Plan File leverages [mako](https://www.makotemplates.org/) templates
 for compactly parametrizing configuration values that vary across
 containers.
 
-2. Many Wrappers expose configuration parameters that can be
-conveniently set at run time.  We'll use `etce-wrapper` to look at the
-`utils.hello` parameters and show how to set their values in
-`steps.xml` or with a separate **ETCE Configuration File**.
+2. Many Wrappers expose configuration arguments that can be set at run
+time.  We'll use `etce-wrapper` to look at the `utils.hello` arguments
+and show how to set their values in `steps.xml` or with a separate
+**ETCE Configuration File**.
 
 
 ## Activity 1 - Automating LXC Containers
 
-ETCE executes applications on test hosts over SSH. No matter whether
-the hosts are real, virtual, local or remote, if ETCE can connect to
-the target user account via public key authentication, it can use the
-host in tests.
+ETCE executes applications on test hosts over SSH. Whether the host is
+real, virtual, local or remote, if ETCE can connect to the target user
+account via public key authentication, it can use the host in tests.
 
 The evolution of servers towards architectures containg dozens of CPUs
 means that ETCE can orchestrate relatively complex EMANE emulations on
-a single machine or two. Obviously virtualization is the key to this,
-and light-weight LXC containers are a favorite option.
+a single machine or two. Virtualization is the key to this, and
+light-weight LXC containers are a favorite option.
 
 `etce-lxc` eases the task of setting up LXC networks. Given a
 self-contained **LXC Plan File**, `etce-lxc`:
