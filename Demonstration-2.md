@@ -73,7 +73,7 @@ The corresponding LXC Plan File is `02.hello_lxc/doc/lxcplan.xml`:
             <parameter name="lxc.mount.auto" value="proc sys cgroup"/>
           </parameters>
           <interfaces>
-            <interface bridge="br.ctl">
+            <interface bridge="br.ctl" hosts_entry_ipv4="${lxc_name}">
               <parameter name="lxc.network.type" value="veth"/>
               <parameter name="lxc.network.name" value="backchan0"/>
               <parameter name="lxc.network.flags" value="up"/>
@@ -365,7 +365,7 @@ output directory (by default under `/tmp/etce/data` as discussed in
 the previous demo). The *input file name* and *arguments* require more
 explanation.
 
-All Wrappers provide an *input file name*. During a test step, when a
+All Wrappers provide an *input file name*. During a test step when a
 Wrapper is prompted to run, it checks for the presence of the input
 file as a trigger to start the wrapped application.  The input file is
 often the configuration file accepted by the wrapped
@@ -376,11 +376,84 @@ Wrapper. Or, the file may simply be an empty file to trigger execution
 (by convention, input filenames that end with `.flag` signal this
 case). This behavior is important to understand in writing ETCE Tests
 as it provides a way to restrict application execution to a subset of
-nodes simply by selectively placing input files within the host
+nodes by selectively placing input files within the host
 subdirectories of the Test Directory. We'll return to this point in
 later demonstrations.
 
+*arguments* are the configuration items Wrappers expose to control the
+way the wrapped application runs. They tend to fall loosely into two
+categories. Some arguments control behavior that varies between tests
+but tends to be fixed for a given test. Several Wrappers have a
+`daemonize` argument that falls into this category. `daemonize`
+controls whether the wrapped application runs as a Linux daemon.
+Wrappers that run daemons return immediately, otherwise they block
+until the application completes. Depending on the test scenario,
+there will only be one correct setting for `daemonize`. In the other
+groups are arguments the user may want to manipulate at runtime on
+a test by test basis. Log level is a common example.
+
+The distinction between the two categories points to a inherent
+headache in testing. Tests are defined by a large number of input
+files. One goal in writing tests is to avoid the need to manually edit
+test files to run common test variations. Manual editing, especially
+across a large number of tests, leads to mistakes and works against
+reproducibility. To serve this goal, ETCE Wrapper arguments may be set
+in two places, in the `steps.xml` file or in an **ETCE Configuration
+File**. Passing values in `steps.xml` works well for arguments that do
+not change for a particular test (think `daemonize`). Arguments that
+vary from run to run are better specified in a Configuration File;
+ETCE provides a command line argument for choosing a Configuration
+File at runtime.
+
+Let's see how this works.
+
+
 ## Activity 3 - Run The Demo
+
+Arguments can be passed from the `steps.xml` file or from an
+**ETCE Configuration File**.
+
+```
+[etceuser@host]$ ./start_demo.sh -c config/config-hello-verbose.xml etceuser 02.hello_lxc
+configfile=config/config-hello-verbose.xml
+sshuser=etceuser
+demodir=02.hello_lxc
+Bringing up bridge: br.ctl
+lxc-execute -f /tmp/etce/lxcroot/node-001/config  -n node-001 -o /tmp/etce/lxcroot/node-001/log -- /tmp/etce/lxcroot/node-001/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-002/config  -n node-002 -o /tmp/etce/lxcroot/node-002/log -- /tmp/etce/lxcroot/node-002/init.sh 2> /dev/null &
+Waiting for LXCs ...
+
+Checking ssh connections on port 22 ...
+host
+node-001
+node-002
+
+TestCollection:
+  02.hello_lxc
+
+Enter passphrase for /home/etceuser/.ssh/id_rsa:
+===============
+BEGIN "02.hello_lxc" trial 1
+Skipping host "localhost". Source and destination are the same.
+Trial Start Time: 2019-05-13T20:01:00
+----------
+testprepper run 2019-05-13T20:01:00 data/etcedemo-02.hello_lxc-20190513T200018/template data/etcedemo-02.hello_lxc-20190513T200018/data
+[localhost]
+[localhost] Publishing 02.hello_lxc to /tmp/etce/current_test
+----------
+step: say.hello 2019-05-13T20:01:00 data/etcedemo-02.hello_lxc-20190513T200018/data
+[node-002] /bin/echo "Hi ya ETCE node-002! How ya doing?"
+[node-001] /bin/echo "Hi ya ETCE node-001! How ya doing?"
+trial time: 0000002
+----------
+Collecting "02.hello_lxc" results.
+   Skipping host "localhost". Source and destination are the same.
+----------
+END "02.hello_lxc" trial 1
+===============
+Result Directories:
+        /tmp/etce/data/etcedemo-02.hello_lxc-20190513T200018
+```
 
 
 ## Activity 4 - Examine The Output
