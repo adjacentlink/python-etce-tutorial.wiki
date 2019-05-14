@@ -267,13 +267,13 @@ Bringing down bridge: br.ctl
 ETCE Wrappers have been mentioned several times. A Wrapper is a
 dynamically loaded and instantiated Python object that controls the
 specifics of configuring, starting and stopping a specific application
-(the *wrapped* application) in ETCE. Writing a new Wrapper extends
-ETCE to control a new application. An ETCE Test is essentially a
-sequenced invocation of Wrappers.
+(the *wrapped* application). Writing a new Wrapper extends ETCE to
+control a new application. An ETCE Test is essentially a sequenced
+invocation of Wrappers across multiple hosts.
 
-Writing a Test does not *require* writing new Wrappers though. The
-`etce-wrapper` application lets users list the names of installed
-wrappers:
+Writing a new Test requires knowing which Wrappers are installed
+and how they work. The `etce-wrapper` application helps with both.
+Run with the `list` subcommand to list all installed Wrappers:
 
 ```
 [etceuser@host]$ etce-wrapper list
@@ -348,15 +348,15 @@ arguments:
                 default: False                                                 
 ```
 
-The printout shares a few items:
+The printout lists these items:
 
 | Section          | Description |
 |------------------|-------------|
 | path             | The path to the Wrapper location. `/opt/etce/wrappers` by default |
 | description      | A short description of the Wrapper |
 | input file name  | The Wrapper's input file. |
-| output file name | The name of a file produced by the Wrapper - often a log file. |
-| arguments        | Input arguments recognized by the Wrapper to control behavior. |
+| output file name | The Wrapper's output file (if any). Often a log file. |
+| arguments        | Wrapper recognized arguments to control behavior. |
 
 The meanings of the *path* and *description* fields are clear
 enough. The *output file name* is typically a log file produced by the
@@ -365,7 +365,7 @@ output directory (by default under `/tmp/etce/data` as discussed in
 the previous demo). The *input file name* and *arguments* require more
 explanation.
 
-All Wrappers provide an *input file name*. During a test step when a
+All Wrappers specify an *input file name*. During a test step when a
 Wrapper is prompted to run, it checks for the presence of the input
 file as a trigger to start the wrapped application.  The input file is
 often the configuration file accepted by the wrapped
@@ -389,7 +389,7 @@ controls whether the wrapped application runs as a Linux daemon.
 Wrappers that run daemons return immediately, otherwise they block
 until the application completes. Depending on the test scenario,
 there will only be one correct setting for `daemonize`. In the other
-groups are arguments the user may want to manipulate at runtime on
+group are arguments the user may want to manipulate at runtime on
 a test by test basis. Log level is a common example.
 
 The distinction between the two categories points to a inherent
@@ -398,7 +398,7 @@ files. One goal in writing tests is to avoid the need to manually edit
 test files to run common test variations. Manual editing, especially
 across a large number of tests, leads to mistakes and works against
 reproducibility. To serve this goal, ETCE Wrapper arguments may be set
-in two places, in the `steps.xml` file or in an **ETCE Configuration
+in two places - in the `steps.xml` file or in an **ETCE Configuration
 File**. Passing values in `steps.xml` works well for arguments that do
 not change for a particular test (think `daemonize`). Arguments that
 vary from run to run are better specified in a Configuration File;
@@ -409,9 +409,6 @@ Let's see how this works.
 
 
 ## Activity 3 - Run The Demo
-
-Arguments can be passed from the `steps.xml` file or from an
-**ETCE Configuration File**.
 
 ```
 [etceuser@host]$ ./start_demo.sh -c config/config-hello-verbose.xml etceuser 02.hello_lxc
