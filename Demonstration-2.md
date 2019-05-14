@@ -262,7 +262,7 @@ Bringing down bridge: br.ctl
 ```
 
 
-## Activity 2 - Wrapper Parameters
+## Activity 2 - Wrapper Arguments
 
 ETCE Wrappers have been mentioned several times. A Wrapper is a
 dynamically loaded and instantiated Python object that controls the
