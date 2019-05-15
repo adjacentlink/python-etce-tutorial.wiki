@@ -1,16 +1,16 @@
 ## Purpose
 
-Demonstration 3 breaks from the first two mock demos. ETCE was
-written to test EMANE. It's reason for being is to make writing
-and running EMANE emulations easier. The list of project Wrappers
-in the last demonstration makes clear that network emulation is
-ETCE's domain.
+Demonstration 3 breaks from the first two mock demos. ETCE was written
+to test EMANE. It's reason for being is to make writing and running
+EMANE emulations easier. The list of project Wrappers in the last
+demonstration makes clear that wireless network emulation is ETCE's
+domain.
 
-Demonstration 3 gets going along this path. In this demonstration
+Demonstration 3 starts along this path. In this demonstration
 we'll run [emane-tutorial demonstration
 3](https://github.com/adjacentlink/emane-tutorial/wiki/Demonstration-3)
-using ETCE. Most of the necessary background for this demonstration is
-already covered. The main goal here is to orient users to what
+using ETCE. Most of the necessary background is
+already covered. The main goal here is to reorient to what
 an EMANE emulation looks like in ETCE. Still, we'll cover some new things:
 
 1. Our demonstration **ETCE Plan File** adds a new section, `containertemplates`,
@@ -26,7 +26,7 @@ an EMANE emulation looks like in ETCE. Still, we'll cover some new things:
 
 The Demonstration 3 LXC Plan File is `03.emane/doc/lxcplan.xml`:
 
-```
+```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <lxcplan>
   <containertemplates>
@@ -66,6 +66,7 @@ pidfile="${lxc_directory}/var/run/sshd.pid"
       </initscript>
     </containertemplate>
   </containertemplates>
+
   <hosts>
     <host hostname="localhost">
       <bridges>
@@ -93,8 +94,36 @@ It describes the network `etce-lxc` builds for Demonstration 3:
 
 ![demo3-network](https://github.com/adjacentlink/python-etce-tutorial/wiki/img/demo3-network.png)
 
+The Plan File content is largely the same as in the previous demo
+except that the container configuration is moved into a new
+`containertemplates` section above the `hosts` sections we examined
+previously. The container element references its configuration via
+a `template` attribute:
+
+```XML
+  <containers>
+    <container lxc_name="helper" lxc_indices="201" template="node"/>
+    <container lxc_name="node-${'%03d' % lxc_index}" lxc_indices="1-10" template="node"/>
+  </containers>
+```
+
+The other changes are to the network:
+
+* A new bridge, `br.ota` is added to each container. This will carry
+  the EMANE OTA channel in the emulation.
+* The number of node containers is increased from 2 to 10 base on the
+  new range of indices.
+* A `helper` container is added that uses the same template. `helper`
+  runs network wide emulation applications. Common examples include
+  applications that send EMANE Events, that generate OTA interference
+  or that send TDMA schedules. Placing these on a dedicated container,
+  as opposed to running them directly on the host, confines them to
+  the virtual LXC network; tearing down the network cleanly terminates
+  all test processes.
+
 
 ## Activity 2 - Execution Graph
+
 
 ## Activity 3 - Run The Demo
 
