@@ -24,7 +24,7 @@ an EMANE emulation looks like in ETCE. Still, we'll cover some new things:
 
 ## Activity 1 - LXC Plan Revisited
 
-The Demonstration 3 LXC Plan File is `03.emane/doc/lxcplan.xml`:
+`03.emane/doc/lxcplan.xml` is the LXC Plan File for this demo:
 
 ```XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -81,6 +81,7 @@ pidfile="${lxc_directory}/var/run/sshd.pid"
           </ipaddress>
         </bridge>
       </bridges>
+
       <containers>
         <container lxc_name="helper" lxc_indices="201" template="node"/>
         <container lxc_name="node-${'%03d' % lxc_index}" lxc_indices="1-10" template="node"/>
@@ -90,14 +91,14 @@ pidfile="${lxc_directory}/var/run/sshd.pid"
 </lxcplan>
 ```
 
-It describes the network `etce-lxc` builds for Demonstration 3:
+It describes this network:
 
 ![demo3-network](https://github.com/adjacentlink/python-etce-tutorial/wiki/img/demo3-network.png)
 
 The Plan File content is largely the same as in the previous demo
 except that the container configuration is moved into a new
-`containertemplates` section above the `hosts` sections we examined
-previously. The container element references its configuration via
+`containertemplates` section above the `hosts` section examined
+previously. The container elements reference their configuration via
 a `template` attribute:
 
 ```XML
@@ -107,19 +108,27 @@ a `template` attribute:
   </containers>
 ```
 
-The other changes are to the network:
+Our new Plan File is not clearer or more concise than the previous one.
+However, for networks more complex than 11 replicated containers,
+templates can be chained by inheritance to build up configuration
+with minimal duplication. In general, Plan Files like this one,
+with configuration placed in the `containertemplates` section are
+more typical. We will use this format for the remaining demos.
+
+Beyond the format change, the new Plan File contains a few network
+changes:
 
 * A new bridge, `br.ota` is added to each container. This will carry
   the EMANE OTA channel in the emulation.
-* The number of node containers is increased from 2 to 10 base on the
-  new range of indices.
-* A `helper` container is added that uses the same template. `helper`
-  runs network wide emulation applications. Common examples include
-  applications that send EMANE Events, that generate OTA interference
-  or that send TDMA schedules. Placing these on a dedicated container,
-  as opposed to running them directly on the host, confines them to
-  the virtual LXC network; tearing down the network cleanly terminates
-  all test processes.
+* The number of node containers is increased from 2 to 10 based on the
+  new range of indices (`lxc_indices="1-10"`).
+* A `helper` container is added that references the same
+  template. `helper` runs network wide emulation applications. Common
+  examples include applications that send EMANE Events, that generate
+  OTA interference or that send TDMA schedules. Placing these on a
+  dedicated container, as opposed to running them directly on the
+  host, confines them to the virtual LXC network; tearing down the
+  network cleanly terminates all test processes.
 
 
 ## Activity 2 - Execution Graph
