@@ -1,28 +1,154 @@
 ## Purpose
 
-Demonstration 3 breaks from the first two mock demos. ETCE was written
-to test EMANE. It's reason for being is to make writing and running
-EMANE emulations easier. The list of project Wrappers in the last
-demonstration makes clear that wireless network emulation is ETCE's
-domain.
-
-Demonstration 3 starts along this path. In this demonstration
-we'll run [emane-tutorial demonstration
+Demonstration 3 breaks from the first two mock demos and moves towards
+ETCEs reason for being - to make writing and running EMANE emulations
+easier. The list of project Wrappers in the last demonstration makes
+clear that wireless network emulation is ETCE's domain. Demonstration
+3 starts along this path. In this demo we'll run [emane-tutorial
+demonstration
 3](https://github.com/adjacentlink/emane-tutorial/wiki/Demonstration-3)
-using ETCE. Most of the necessary background is
-already covered. The main goal here is to reorient to what
-an EMANE emulation looks like in ETCE. Still, we'll cover some new things:
+using ETCE. We'll focus on these things:
 
-1. Our demonstration **ETCE Plan File** adds a new section, `containertemplates`,
-   that reduces duplication in building containers by allowing incremental
-   definition through inheritence.
+1. The Demonstration 3 Test Directory, `03.emane`, is deliberately
+   layed out in what might descriptively be called *published* form -
+   all of the participant host subdirectories are present and each
+   contains all of the configuration files used in the Test. This form
+   emphasizes the interconnection between the Test steps, the input
+   files and the host directories. Just viewing a Test Directory in
+   this format gives a reasonable impression of what's happening in the
+   test.  We'll look at something called an Execution Grid to help
+   vizualize this.
 
-2. We'll introduce an execution graph to help visualize the connection
-   between test steps, hosts and input files for understanding
-   how an ETCE test executes.
+2. The **ETCE Plan File** for this demonstration adds a new section,
+   `containertemplates`, that can help to reduce duplication by
+   building container configuration incrementally through inheritence.
+   We'll compare this with the Plan File seen previously.
 
 
-## Activity 1 - LXC Plan Revisited
+## Activity 1 - Test Directory and Execution Grid
+
+Let's take a moment to examine the current demonstration Test
+Directory, `03.emane`.  The top level directory contains eleven host
+subdirectories, one for `helper` and another ten for `node-001`
+through `node-010`:
+
+```
+[etceuser@host]$ tree -d 03.emane
+03.emane
+|__ doc
+|__ helper
+|__ node-001
+|__ node-002
+|__ node-003
+|__ node-004
+|__ node-005
+|__ node-006
+|__ node-007
+|__ node-008
+|__ node-009
+|__ node-010
+```
+
+The `helper` has these files:
+
+```
+[etceuser@host]$ ls -1 03.emane/helper
+eelgenerator.xml
+eventservice.xml
+otestpoint-broker.xml
+scenario.eel
+```
+
+And drilling down into any two node directories shows that they
+contain the same file names:
+
+```
+[etceuser@host]$ ls -1 03.emane/node-001
+emaneshsnapshot.flag
+eventdaemon.xml
+gpsd.flag
+gpsdlocationagent.xml
+ieee80211abgmac.xml
+ieee80211abgnem.xml
+ieee80211pcr.xml
+mgen.script
+olsrd.conf
+otestpointd.xml
+otestpoint-recorder.xml
+platform.xml
+probe-emane-ieee80211abg.xml
+probe-emane-physicallayer.xml
+probe-emane-virtualtransport.xml
+transvirtual.xml
+
+[etceuser@host]$ ls -1 03.emane/node-002
+emaneshsnapshot.flag
+eventdaemon.xml
+gpsd.flag
+gpsdlocationagent.xml
+ieee80211abgmac.xml
+ieee80211abgnem.xml
+ieee80211pcr.xml
+mgen.script
+olsrd.conf
+otestpointd.xml
+otestpoint-recorder.xml
+platform.xml
+probe-emane-ieee80211abg.xml
+probe-emane-physicallayer.xml
+probe-emane-virtualtransport.xml
+transvirtual.xml
+```
+
+Let's also look at `steps.xml` now that we're running a more
+interesting test:
+
+
+```XML
+<steps>
+  <step name="emane.start">
+    <run wrapper="emane.emane"/>
+  </step>
+  <step name="routing.start">
+    <run wrapper="utils.olsrd"/>
+  </step>
+  <step name="otestpoint.start">
+    <run wrapper="otestpoint.otestpointrecorder"/>
+    <run wrapper="otestpoint.otestpointd"/>
+    <run wrapper="otestpoint.otestpointbroker"/>
+  </step>
+  <step name="run">
+    <run wrapper="emane.emaneeventd"/>
+    <run wrapper="emane.emaneeventservice"/>
+    <run wrapper="utils.gpsd"/>
+    <run wrapper="utils.mgen"/>
+  </step>
+  <step name="emanesh.snapshot">
+    <run wrapper="emane.emaneshsnapshot"/>
+  </step>
+</steps>
+```
+
+![demo3-executiongrid](https://github.com/adjacentlink/python-etce-tutorial/wiki/img/demo3-executiongrid.png)
+
+
+```
+[etceuser@host]$ etce-test list -v 03.emane
+--------
+03.emane
+--------
+location:
+  03.emane/
+description:
+
+    emane-tutorial demonstration 3 in ETCE Test Directory format.
+
+overlays:
+  etce_log_path
+```
+
+
+## Activity 2 - LXC Plan Revisited
 
 `03.emane/doc/lxcplan.xml` is the LXC Plan File for this demo:
 
@@ -131,7 +257,8 @@ changes:
   network cleanly terminates all test processes.
 
 
-## Activity 2 - Execution Graph
+
+
 
 
 ## Activity 3 - Run The Demo
