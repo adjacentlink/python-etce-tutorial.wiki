@@ -170,6 +170,10 @@ the host subdirectory. For this demo it looks like this:
 
 ![demo3-executiongrid](https://github.com/adjacentlink/python-etce-tutorial/wiki/img/demo3-executiongrid.png)
 
+One last point to make here is that, while the demo Test Directory
+contains all of the host subdirectories and their files, it isn't
+quite finished and ready to run.  Let's use `etce-test` to list the
+test summary:
 
 ```
 [etceuser@host]$ etce-test list -v 03.emane
@@ -185,6 +189,27 @@ description:
 overlays:
   etce_log_path
 ```
+
+The `overlays` section identifies the missing piece. Somewhere, in one
+if the test files, is a mako template string containing the variable
+`etce_log_path` that requires a value before the configuration is
+complete. With a little searching, the template can be found in the
+`olsrd.conf`, `otestpoint-recorder.xml` and `gpsdlocationagent.xml` in
+every host directory.  We can see it here in `node-003/gpsdlocationagent.xml`:
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE eventagent SYSTEM "file:///usr/share/emane/dtd/eventagent.dtd">
+<eventagent library="gpsdlocationagent">
+  <param name="pseudoterminalfile"
+         value="${etce_log_path}/gps.pty"/>
+</eventagent>
+```
+
+`etce_log_path` is a reserved ETCE template variable that gets filled
+in with the host output directory name generated at the time the
+test is run. We'll look more closely at using template stringe in
+Test Directory definitions in the next demo.
 
 
 ## Activity 2 - LXC Plan Revisited
@@ -299,9 +324,9 @@ changes:
 
 ## Activity 3 - Run The Demo
 
-As previously, run the demo with `start_demo.sh`.  Some of the
-applications require elevated privileges this time - `emane` among
-them.  Accordingly, set `SSHUSER` to `root`.
+Let's run the demo with `start_demo.sh`. This time, some of the
+applications require elevated privileges - `emane` among them.  Set
+the `SSHUSER` argument to `root` to account for this.
 
 ```
 [etceuser@host]$ ./start_demo.sh root 03.emane
@@ -457,3 +482,22 @@ lxc-stop -n node-010 -k &> /dev/null
 Bringing down bridge: br.ota
 Bringing down bridge: br.ctl
 ```
+
+Before proceeding, let's look at the final form of the
+`node-003/gpsdlocationagent.xml` published to `/tmp/etce/current_test`
+directory for the test:
+
+
+```
+[etceuser@host]$ cat /tmp/etce/current_test/node-003/gpsdlocationagent.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE eventagent SYSTEM "file:///usr/share/emane/dtd/eventagent.dtd">
+<eventagent library="gpsdlocationagent">
+  <param name="pseudoterminalfile"
+         value="/tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-003/gps.pty"/>
+</eventagent>
+```
+
+As desired, we see the `${etce_log_path}` template is replaced with
+`/tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-003`, the
+node-003 output path for this run.
