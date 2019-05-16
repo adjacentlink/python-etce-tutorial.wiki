@@ -295,9 +295,131 @@ changes:
 
 
 
-
-
-
 ## Activity 3 - Run The Demo
 
 
+```
+[etceuser@host]$ ./start_demo.sh root 03.emane
+sshuser=root
+demodir=03.emane
+[sudo] password for etceuser:
+Bringing up bridge: br.ota
+Bringing up bridge: br.ctl
+lxc-execute -f /tmp/etce/lxcroot/helper/config  -n helper -o /tmp/etce/lxcroot/helper/log -- /tmp/etce/lxcroot/helper/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-001/config  -n node-001 -o /tmp/etce/lxcroot/node-001/log -- /tmp/etce/lxcroot/node-001/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-002/config  -n node-002 -o /tmp/etce/lxcroot/node-002/log -- /tmp/etce/lxcroot/node-002/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-003/config  -n node-003 -o /tmp/etce/lxcroot/node-003/log -- /tmp/etce/lxcroot/node-003/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-004/config  -n node-004 -o /tmp/etce/lxcroot/node-004/log -- /tmp/etce/lxcroot/node-004/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-005/config  -n node-005 -o /tmp/etce/lxcroot/node-005/log -- /tmp/etce/lxcroot/node-005/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-006/config  -n node-006 -o /tmp/etce/lxcroot/node-006/log -- /tmp/etce/lxcroot/node-006/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-007/config  -n node-007 -o /tmp/etce/lxcroot/node-007/log -- /tmp/etce/lxcroot/node-007/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-008/config  -n node-008 -o /tmp/etce/lxcroot/node-008/log -- /tmp/etce/lxcroot/node-008/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-009/config  -n node-009 -o /tmp/etce/lxcroot/node-009/log -- /tmp/etce/lxcroot/node-009/init.sh 2> /dev/null &
+lxc-execute -f /tmp/etce/lxcroot/node-010/config  -n node-010 -o /tmp/etce/lxcroot/node-010/log -- /tmp/etce/lxcroot/node-010/init.sh 2> /dev/null &
+Waiting for LXCs ...
+
+Checking ssh connections on port 22 ...
+helper
+node-001
+node-002
+node-003
+node-004
+node-005
+node-006
+node-007
+node-008
+node-009
+node-010
+
+TestCollection:
+  03.emane
+
+Enter passphrase for /home/etceuser/.ssh/id_rsa:
+===============
+BEGIN "03.emane" trial 1
+Trial Start Time: 2019-05-15T20:59:30
+----------
+testprepper run 2019-05-15T20:59:30 data/etcedemo-03.emane-20190515T205841/template data/etcedemo-03.emane-20190515T205841/data
+[helper]
+[helper] Publishing 03.emane to /tmp/etce/current_test
+----------
+step: emane.start 2019-05-15T20:59:30 data/etcedemo-03.emane-20190515T205841/data
+[node-005] /usr/bin/emane /tmp/etce/current_test/node-005/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-005/emane.log --pidfile /tmp/etce/lock/etce.node-005.emane.pid
+[node-003] /usr/bin/emane /tmp/etce/current_test/node-003/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-003/emane.log --pidfile /tmp/etce/lock/etce.node-003.emane.pid
+[node-004] /usr/bin/emane /tmp/etce/current_test/node-004/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-004/emane.log --pidfile /tmp/etce/lock/etce.node-004.emane.pid
+[node-006] /usr/bin/emane /tmp/etce/current_test/node-006/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-006/emane.log --pidfile /tmp/etce/lock/etce.node-006.emane.pid
+[node-001] /usr/bin/emane /tmp/etce/current_test/node-001/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-001/emane.log --pidfile /tmp/etce/lock/etce.node-001.emane.pid
+[node-010] /usr/bin/emane /tmp/etce/current_test/node-010/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-010/emane.log --pidfile /tmp/etce/lock/etce.node-010.emane.pid
+[node-007] /usr/bin/emane /tmp/etce/current_test/node-007/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-007/emane.log --pidfile /tmp/etce/lock/etce.node-007.emane.pid
+[node-002] /usr/bin/emane /tmp/etce/current_test/node-002/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-002/emane.log --pidfile /tmp/etce/lock/etce.node-002.emane.pid
+[node-009] /usr/bin/emane /tmp/etce/current_test/node-009/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-009/emane.log --pidfile /tmp/etce/lock/etce.node-009.emane.pid
+[node-008] /usr/bin/emane /tmp/etce/current_test/node-008/platform.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-008/emane.log --pidfile /tmp/etce/lock/etce.node-008.emane.pid
+----------
+step: routing.start 2019-05-15T20:59:30 data/etcedemo-03.emane-20190515T205841/data
+[node-001] /usr/sbin/olsrd -f /tmp/etce/current_test/node-001/olsrd.conf
+[node-003] /usr/sbin/olsrd -f /tmp/etce/current_test/node-003/olsrd.conf
+[node-006] /usr/sbin/olsrd -f /tmp/etce/current_test/node-006/olsrd.conf
+[node-009] /usr/sbin/olsrd -f /tmp/etce/current_test/node-009/olsrd.conf
+[node-005] /usr/sbin/olsrd -f /tmp/etce/current_test/node-005/olsrd.conf
+[node-010] /usr/sbin/olsrd -f /tmp/etce/current_test/node-010/olsrd.conf
+[node-007] /usr/sbin/olsrd -f /tmp/etce/current_test/node-007/olsrd.conf
+[node-002] /usr/sbin/olsrd -f /tmp/etce/current_test/node-002/olsrd.conf
+[node-004] /usr/sbin/olsrd -f /tmp/etce/current_test/node-004/olsrd.conf
+[node-008] /usr/sbin/olsrd -f /tmp/etce/current_test/node-008/olsrd.conf
+----------
+step: otestpoint.start 2019-05-15T20:59:30 data/etcedemo-03.emane-20190515T205841/data
+[node-003] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-003/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-003/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-003.otestpointrecorder.pid
+[node-004] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-004/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-004/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-004.otestpointrecorder.pid
+[node-001] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-001/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-001/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-001.otestpointrecorder.pid
+[node-006] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-006/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-006/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-006.otestpointrecorder.pid
+[node-005] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-005/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-005/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-005.otestpointrecorder.pid
+[node-007] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-007/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-007/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-007.otestpointrecorder.pid
+[node-006] /usr/bin/otestpointd /tmp/etce/current_test/node-006/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-006/otestpointd.log --pidfile /tmp/etce/lock/etce.node-006.otestpointd.pid
+[node-004] /usr/bin/otestpointd /tmp/etce/current_test/node-004/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-004/otestpointd.log --pidfile /tmp/etce/lock/etce.node-004.otestpointd.pid
+[node-003] /usr/bin/otestpointd /tmp/etce/current_test/node-003/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-003/otestpointd.log --pidfile /tmp/etce/lock/etce.node-003.otestpointd.pid
+[node-001] /usr/bin/otestpointd /tmp/etce/current_test/node-001/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-001/otestpointd.log --pidfile /tmp/etce/lock/etce.node-001.otestpointd.pid
+[node-005] /usr/bin/otestpointd /tmp/etce/current_test/node-005/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-005/otestpointd.log --pidfile /tmp/etce/lock/etce.node-005.otestpointd.pid
+[node-007] /usr/bin/otestpointd /tmp/etce/current_test/node-007/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-007/otestpointd.log --pidfile /tmp/etce/lock/etce.node-007.otestpointd.pid
+[node-009] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-009/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-009/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-009.otestpointrecorder.pid
+[node-009] /usr/bin/otestpointd /tmp/etce/current_test/node-009/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-009/otestpointd.log --pidfile /tmp/etce/lock/etce.node-009.otestpointd.pid
+[node-010] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-010/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-010/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-010.otestpointrecorder.pid
+[node-008] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-008/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-008/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-008.otestpointrecorder.pid
+[node-002] /usr/bin/otestpoint-recorder /tmp/etce/current_test/node-002/otestpoint-recorder.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-002/otestpoint-recorder.log --pidfile /tmp/etce/lock/etce.node-002.otestpointrecorder.pid
+[node-008] /usr/bin/otestpointd /tmp/etce/current_test/node-008/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-008/otestpointd.log --pidfile /tmp/etce/lock/etce.node-008.otestpointd.pid
+[node-010] /usr/bin/otestpointd /tmp/etce/current_test/node-010/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-010/otestpointd.log --pidfile /tmp/etce/lock/etce.node-010.otestpointd.pid
+[node-002] /usr/bin/otestpointd /tmp/etce/current_test/node-002/otestpointd.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-002/otestpointd.log --pidfile /tmp/etce/lock/etce.node-002.otestpointd.pid
+[helper] /usr/bin/otestpoint-broker /tmp/etce/current_test/helper/otestpoint-broker.xml --daemonize --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/helper/otestpoint-broker.log --pidfile /tmp/etce/lock/etce.helper.otestpointbroker.pid
+----------
+step: run 2019-05-15T20:59:30 data/etcedemo-03.emane-20190515T205841/data
+[helper] /usr/bin/emaneeventservice /tmp/etce/current_test/helper/eventservice.xml --daemonize --realtime --loglevel 3 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/helper/emaneeventservice.log --pidfile /tmp/etce/lock/etce.helper.emaneeventservice.pid --starttime 20:59:30
+[node-005] /usr/bin/emaneeventd /tmp/etce/current_test/node-005/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-005/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-005.emaneeventd.pid
+[node-006] /usr/bin/emaneeventd /tmp/etce/current_test/node-006/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-006/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-006.emaneeventd.pid
+[node-008] /usr/bin/emaneeventd /tmp/etce/current_test/node-008/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-008/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-008.emaneeventd.pid
+[node-001] /usr/bin/emaneeventd /tmp/etce/current_test/node-001/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-001/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-001.emaneeventd.pid
+[node-007] /usr/bin/emaneeventd /tmp/etce/current_test/node-007/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-007/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-007.emaneeventd.pid
+[node-003] /usr/bin/emaneeventd /tmp/etce/current_test/node-003/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-003/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-003.emaneeventd.pid
+[node-002] /usr/bin/emaneeventd /tmp/etce/current_test/node-002/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-002/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-002.emaneeventd.pid
+[node-004] /usr/bin/emaneeventd /tmp/etce/current_test/node-004/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-004/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-004.emaneeventd.pid
+[node-010] /usr/bin/emaneeventd /tmp/etce/current_test/node-010/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-010/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-010.emaneeventd.pid
+[node-009] /usr/bin/emaneeventd /tmp/etce/current_test/node-009/eventdaemon.xml --daemonize --realtime --loglevel 2 --logfile /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-009/eventdaemon.log --pidfile /tmp/etce/lock/etce.node-009.emaneeventd.pid
+[node-005] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-005/gpsd.pid -G -n -b /dev/pts/1
+[node-005] /usr/bin/mgen input /tmp/etce/current_test/node-005/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-005/mgen.log start 20:59:30
+[node-008] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-008/gpsd.pid -G -n -b /dev/pts/1
+[node-006] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-006/gpsd.pid -G -n -b /dev/pts/1
+[node-008] /usr/bin/mgen input /tmp/etce/current_test/node-008/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-008/mgen.log start 20:59:30
+[node-001] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-001/gpsd.pid -G -n -b /dev/pts/1
+[node-006] /usr/bin/mgen input /tmp/etce/current_test/node-006/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-006/mgen.log start 20:59:30
+[node-001] /usr/bin/mgen input /tmp/etce/current_test/node-001/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-001/mgen.log start 20:59:30
+[node-007] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-007/gpsd.pid -G -n -b /dev/pts/1
+[node-007] /usr/bin/mgen input /tmp/etce/current_test/node-007/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-007/mgen.log start 20:59:30
+[node-004] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-004/gpsd.pid -G -n -b /dev/pts/1
+[node-002] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-002/gpsd.pid -G -n -b /dev/pts/1
+[node-004] /usr/bin/mgen input /tmp/etce/current_test/node-004/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-004/mgen.log start 20:59:30
+[node-003] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-003/gpsd.pid -G -n -b /dev/pts/1
+[node-002] /usr/bin/mgen input /tmp/etce/current_test/node-002/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-002/mgen.log start 20:59:30
+[node-003] /usr/bin/mgen input /tmp/etce/current_test/node-003/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-003/mgen.log start 20:59:30
+[node-010] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-010/gpsd.pid -G -n -b /dev/pts/1
+[node-010] /usr/bin/mgen input /tmp/etce/current_test/node-010/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-010/mgen.log start 20:59:30
+[node-009] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-009/gpsd.pid -G -n -b /dev/pts/1
+[node-009] /usr/bin/mgen input /tmp/etce/current_test/node-009/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-009/mgen.log start 20:59:30
+```
