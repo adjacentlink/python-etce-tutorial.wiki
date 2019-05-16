@@ -1,23 +1,22 @@
 ## Purpose
 
-Demonstration 3 breaks from the first two mock demos and moves towards
+Demonstration 3 breaks from the first two toy demos and moves towards
 ETCEs reason for being - to make writing and running EMANE emulations
 easier. The list of project Wrappers in the last demonstration makes
-clear that wireless network emulation is ETCE's domain. Demonstration
-3 starts along this path. In this demo we'll run [emane-tutorial
-demonstration
+clear that wireless network emulation is ETCE's domain. Accordingly,
+in this demo we'll run [emane-tutorial demonstration
 3](https://github.com/adjacentlink/emane-tutorial/wiki/Demonstration-3)
 using ETCE. We'll focus on these things:
 
 1. The Demonstration 3 Test Directory, `03.emane`, is deliberately
    layed out in what might descriptively be called *published* form -
    all of the participant host subdirectories are present and each
-   contains all of the configuration files used in the Test. This form
-   emphasizes the interconnection between the Test steps, the input
-   files and the host directories. Just viewing a Test Directory in
-   this format gives a reasonable impression of what's happening in the
-   test.  We'll look at something called an Execution Grid to help
-   vizualize this.
+   contains all of the configuration files used in the Test, nothing
+   needs to be generated. We'll examine this form to emphasize the
+   interconnection between the Test steps, input files and
+   host directories and the way the Test runs. Just viewing a Test
+   Directory in this format gives a reasonable impression of what's
+   happening in the test.
 
 2. The **ETCE Plan File** for this demonstration adds a new section,
    `containertemplates`, that can help to reduce duplication by
@@ -25,7 +24,7 @@ using ETCE. We'll focus on these things:
    We'll compare this with the Plan File seen previously.
 
 
-## Activity 1 - Test Directory and Execution Grid
+## Activity 1 - Steps, Input Files and Host Directories
 
 Let's take a moment to examine the current demonstration Test
 Directory, `03.emane`.  The top level directory contains eleven host
@@ -130,9 +129,8 @@ current Steps File is more intersting than in the previous demos:
 </steps>
 ```
 
-Finally, we've also covered that Wrappers define input file names
-to use as triggers for running. Here is emane Wrapper listing:
-
+And we've also covered that Wrappers define input file names to use as
+triggers for running. Here is the emane Wrapper listing:
 
 ```
 [etceuser@host]$ etce-wrapper list -v emane.emane
@@ -158,13 +156,17 @@ arguments:
                 default: None
 ```
 
-Putting this all together, we can get a sense of which applications
-run at each step of the test and on which hosts by examining the file
-contents of the host subdirectories. Laying this out in grid form with
-steps on rows, hosts in columns, and an `x` mark at their intersection
-when the appropriate Wrapper input file exists in the host
-subdirectory gives a summary vizualization of the test - the Test
-Execution Grid. Here it is for Demonstration 3:
+Understanding the connection between these items is important for
+developing ETCE Tests. ETCE Wrappers run on a given host when they are
+invoked on the host in a Test step and the associated input file is
+present in the host subdirectory (`/tmp/etce/current_test/HOST`). When
+writing a test, deciding which hosts run which applications boils down
+to placing the Wrapper input file in the appropriate host
+subdirectories of the Test Directory. The file names must match the
+name advertised by the Wrapper. We can condense this idea visually by
+making a grid with steps on rows, hosts in columns, and an `x` mark at
+their intersection when the appropriate Wrapper input file exists in
+the host subdirectory. For this demo it looks like this:
 
 ![demo3-executiongrid](https://github.com/adjacentlink/python-etce-tutorial/wiki/img/demo3-executiongrid.png)
 
@@ -297,6 +299,9 @@ changes:
 
 ## Activity 3 - Run The Demo
 
+As previously, run the demo with `start_demo.sh`.  Some of the
+applications require elevated privileges this time - `emane` among
+them.  Accordingly, set `SSHUSER` to `root`.
 
 ```
 [etceuser@host]$ ./start_demo.sh root 03.emane
@@ -422,4 +427,33 @@ step: run 2019-05-15T20:59:30 data/etcedemo-03.emane-20190515T205841/data
 [node-010] /usr/bin/mgen input /tmp/etce/current_test/node-010/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-010/mgen.log start 20:59:30
 [node-009] /usr/sbin/gpsd -P /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-009/gpsd.pid -G -n -b /dev/pts/1
 [node-009] /usr/bin/mgen input /tmp/etce/current_test/node-009/mgen.script txlog output /tmp/etce/data/etcedemo-03.emane-20190515T205841/data/node-009/mgen.log start 20:59:30
+```
+
+The `olsrlinkview.py` script in included in
+`python-etce-tutorial/scripts`. In a second terminal, run it and
+verify you see the same results as described in the EMANE Tutorial
+version of the demo.
+
+Screenshot here
+
+In the first terminal, exit the test by issuing SIGQUIT (`Ctrl` + `\') and then running `stop_demo.sh`.
+
+```
+Ctrl-\
+^\./start_demo.sh: line 124:  1688 Quit
+[etceuser@host]$ ./stop_demo.sh
+[sudo] password for etceuser:
+lxc-stop -n helper -k &> /dev/null
+lxc-stop -n node-001 -k &> /dev/null
+lxc-stop -n node-002 -k &> /dev/null
+lxc-stop -n node-003 -k &> /dev/null
+lxc-stop -n node-004 -k &> /dev/null
+lxc-stop -n node-005 -k &> /dev/null
+lxc-stop -n node-006 -k &> /dev/null
+lxc-stop -n node-007 -k &> /dev/null
+lxc-stop -n node-008 -k &> /dev/null
+lxc-stop -n node-009 -k &> /dev/null
+lxc-stop -n node-010 -k &> /dev/null
+Bringing down bridge: br.ota
+Bringing down bridge: br.ctl
 ```
