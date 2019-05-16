@@ -100,8 +100,9 @@ probe-emane-virtualtransport.xml
 transvirtual.xml
 ```
 
-Let's also look at `steps.xml` now that we're running a more
-interesting test:
+Also recall that the `steps.xml` file defines a sequence of Wrapper
+calls, broken into user defined steps, that make up the test. Our
+current Steps File is more intersting than in the previous demos:
 
 
 ```XML
@@ -128,6 +129,42 @@ interesting test:
   </step>
 </steps>
 ```
+
+Finally, we've also covered that Wrappers define input file names
+to use as triggers for running. Here is emane Wrapper listing:
+
+
+```
+[etceuser@host]$ etce-wrapper list -v emane.emane
+-----------
+emane.emane
+-----------
+path:
+        /opt/etce/wrappers
+description:
+	
+    Run emane with the provided configuration file.
+    
+input file name:
+        platform.xml
+output file name:
+        emane.log
+arguments:
+        loglevel
+                log level - [0,4]
+                default: 2
+        priority
+                realtime priority level
+                default: None
+```
+
+Putting this all together, we can get a sense of which applications
+run at each step of the test and on which hosts by examining the file
+contents of the host subdirectories. Laying this out in grid form with
+steps on rows, hosts in columns, and an `x` mark at their intersection
+when the appropriate Wrapper input file exists in the host
+subdirectory gives a summary vizualization of the test - the Test
+Execution Grid. Here it is for Demonstration 3:
 
 ![demo3-executiongrid](https://github.com/adjacentlink/python-etce-tutorial/wiki/img/demo3-executiongrid.png)
 
