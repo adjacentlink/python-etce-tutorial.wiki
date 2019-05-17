@@ -145,20 +145,53 @@ directories:
 When the test is run, these will be replaced with the overlay value
 `backchan0`.
 
-`templates` requires more explanation. The `templates` element
+`templates` needs more explanation. The `templates` element
 requires a value for its `indices` attribute. `indices` is a list of
 one or more numbers separated by ',' or '-'. `indices` defines the
 list of values that the reserved variable `etce_index` will take when
 publishing the test. Some examples:
 
-|`indices` | `etce_index` values  |
-|----------|----------------------|
-| 1-10     | 1,2,3,4,5,6,7,8,9,10 |
-| 1-4,7    | 1,2,3,4,7            |
-| 1,4,7    | 1,4,7                |
-| 1-4,6-10 | 1,2,3,4,6,7,8,9,10   |
+|`indices`   | `etce_index` values  |
+|------------|----------------------|
+| 1          | 1                    |
+| 1-10       | 1,2,3,4,5,6,7,8,9,10 |
+| 1-4,7      | 1,2,3,4,7            |
+| 1,4,7      | 1,4,7                |
+| 1-4,5,6-10 | 1,2,3,4,5,6,7,8,9,10 |
 
+The `templates` element may contain one or more `file` or `directory`
+children. In this case we have one `directory` element which points to
+our template directory `node.tpl` - the `name` attribute value does
+not include the `tpl` suffix, it is implied.
 
+This is the important part - for each value of `etce_index`, ETCE will
+replicate the `node.tpl` directory and its contents filling in the
+mako fields based on the set values. Here is the nitty gritty
+for template directories. For each `etce_index`:
+
+* ETCE builds a second variable, `etce_hostname`, by taking the root
+  of the directory name (`node`) and appending the `etce_index` as a
+  three character field. In the present case, `node-001`, `node-002`
+  and so on. 
+* In the destination directory, ETCE creates a subdirectory with the
+  `etce_hostname` value. This becomes the target directory for the
+  following steps.
+* For each file in `node.tpl`, ETCE copies the file to the target
+  directory replacing the mako template strings with text based
+  on the set of variable values. The values available are the reserved
+  variables `etce_index`, `etce_hostname` and `etce_logpath`,
+  the values specified in the `test.xml` overlay section and the values
+  specified as child `overlay` and `overlaylist` values to the `directory`
+  element.
+
+Here is the `directory` piece of `test.xml` once more:
+
+```XML
+    <directory name="node">
+      <overlay name="rtsthreshold" value="0"/>
+      <overlaylist name="mgen_flow" values="1,2,3,4,5,6,7,8,9,10"/>
+    </directory>
+```
 
 ## Activity 2 - Publishing a Test
 
