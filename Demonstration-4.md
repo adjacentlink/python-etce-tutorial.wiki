@@ -93,12 +93,39 @@ have five new ones: `etce_hostname`, `etce_index`,
 ETCE generates the overlays summary listing by searching through the
 Test Directory files to find mako template strings. Recall these are
 Python code snippets enclosed by a leading dollar sign and squiggly
-braces - `${some Python code here}`. Each name requires a value to
-publish the Test into usable form - to convert the mako templates into
-text.
+braces - `${some Python code here}`. ETCE examines each template for
+variable names that will require values to convert the file into
+usable form - to change the mako templates into text. These are
+the names listed in the summary.
+
+Where do we specify the variable values? In `test.xml`. Here is
+`04.templates/test.xml`:
+
+```XML
+<test>
+  <name>04.templates</name>
+
+  <description>
+    emane-tutorial demonstration 3 in ETCE Test Directory format
+    and using templates.
+  </description>
+
+  <overlays>
+    <overlay name="eventservicedevice" value="backchan0"/>
+  </overlays>
+
+  <templates indices="1-10">
+    <directory name="node">
+      <overlay name="rtsthreshold" value="0"/>
+      <overlaylist name="mgen_flow" values="1,2,3,4,5,6,7,8,9,10"/>
+    </directory>
+  </templates>
+</test>
+```
 
 
 ## Activity 2 - Publishing a Test
+
 
 ## Activity 3 - Run The Demo
 
