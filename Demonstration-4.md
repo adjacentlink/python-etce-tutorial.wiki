@@ -204,26 +204,183 @@ behaves much like an array in programming.  The multiple values,
 separated by ',', align one-to-one with the values taken by
 `etce_index`. The number of values for both must agree.
 
-Let's summarize this in a table that shows the collection
-of variable values used to generate each output directory from `node.tpl`
+Taken together - when `etce-test` executes `04.templates`, it first
+publishes the test to `/tmp/etce/current_test` generating all of the
+files as described here. The output looks very much like the
+`03.emane` demonstration directory with eleven host subdirectories,
+`helper` and `node-001` through `node-010`. Based on our description
+of overlay variable values specified in `test.xml` and the built-in
+`etce` variables, here are the collection of values used to generate
+each target host subdirectory and its contents:
 
-| `etce_index` | `etce_hostname` | `etce_log_path` | `eventservicedevice` | `rtsthreshold` | `mgen_flow ` |
-|--------------|-----------------|-----------------|----------------------|----------------|--------------|
-|  1           | node-001        | OUTDIR/node-001 | backchan0            | 0              |  1           |
-|  2           | node-002        | OUTDIR/node-002 | backchan0            | 0              |  2           |
-|  3           | node-003        | OUTDIR/node-003 | backchan0            | 0              |  3           |
-|  4           | node-004        | OUTDIR/node-004 | backchan0            | 0              |  4           |
-|  5           | node-005        | OUTDIR/node-005 | backchan0            | 0              |  5           |
-|  6           | node-006        | OUTDIR/node-006 | backchan0            | 0              |  6           |
-|  7           | node-007        | OUTDIR/node-007 | backchan0            | 0              |  7           |
-|  8           | node-008        | OUTDIR/node-008 | backchan0            | 0              |  8           |
-|  9           | node-009        | OUTDIR/node-009 | backchan0            | 0              |  9           |
-| 10           | node-010        | OUTDIR/node-010 | backchan0            | 0              | 10           |
+| Target Subdir | `etce_index` | `etce_hostname` | `etce_log_path`   | `eventservicedevice` | `rtsthreshold` | `mgen_flow ` |
+|---------------|--------------|-----------------|-------------------|----------------------|----------------|--------------|
+| helper        | n/a          | n/a             | *OUTDIR*/helper   | backchan0            | n/a            | n/a          |
+| node-001      |  1           | node-001        | *OUTDIR*/node-001 | backchan0            | 0              |  1           |
+| node-002      |  2           | node-002        | *OUTDIR*/node-002 | backchan0            | 0              |  2           |
+| node-003      |  3           | node-003        | *OUTDIR*/node-003 | backchan0            | 0              |  3           |
+| node-004      |  4           | node-004        | *OUTDIR*/node-004 | backchan0            | 0              |  4           |
+| node-005      |  5           | node-005        | *OUTDIR*/node-005 | backchan0            | 0              |  5           |
+| node-006      |  6           | node-006        | *OUTDIR*/node-006 | backchan0            | 0              |  6           |
+| node-007      |  7           | node-007        | *OUTDIR*/node-007 | backchan0            | 0              |  7           |
+| node-008      |  8           | node-008        | *OUTDIR*/node-008 | backchan0            | 0              |  8           |
+| node-009      |  9           | node-009        | *OUTDIR*/node-009 | backchan0            | 0              |  9           |
+| node-010      | 10           | node-010        | *OUTDIR*/node-010 | backchan0            | 0              | 10           |
 
+A couple comments:
+
+* `etce_index` and `etce_hostname` are not available when publishing
+  the `helper` host directory because `helper` is not included within
+  `templates` and is not associated with any index.
+* Likewise, `rtsthreshold` and `mgen_flow` are not available to
+  `helper` because these are defined with visibility restricted to
+  `node.tpl`.
+* *OUTDIR* is a placeholder for the output directory name generated at
+   runtime (by default, under `/tmp/etce/data`) and discussed in
+   [01.hello_etce](https://github.com/adjacentlink/python-etce-tutorial/wiki/Demonstration-1).
+* `etce_index` and `mgen_flow` take the same values for each row.  The
+  `mgen_flow` variable was added here to illustrate the use of an
+  `overlaylist`.  In practice `etce_index` would probably be used in
+  its place. Keep in mind that mako template fields enclose Python
+  code. Its typical to run into configuration situations where a text
+  field can be related back to `etce_index` by a formula. In that
+  case, the mako template can enclose the formula directly. As a
+  simple example, in our present case, a mako template `${(2 *
+  etce_index) - 1}` appearing in one of the `node.tpl` files would
+  generate the sequence of odd numbers from 1 to 19 within the ten
+  generated files.
 
 
 ## Activity 2 - Publishing a Test
 
+So far we've used the `etce-test` commands `list` and `run`. There is
+also `publish` which performs the ETCE Test Directory translation
+we've been describing here, apart from running the Test. It can be
+helpful as an intermediate step during test development or as a check
+when reducing an existing test to use templates. It's also sometimes
+useful for transferring test configuration in a more suitable format
+to someone not using ETCE.
 
-## Activity 3 - Run The Demo
+The basic form of `publish` takes an input Test Directory and an
+output directory to place the translated results. `publish` also has
+an optional `logdirectory` argument to use for the node indenpendent
+part of the `etce_log_path` during translation instead of the
+auto-generated name used when running the test. Let's publish the
+current demo directory and peak at the result:
+
+```
+[etceuser@host]$ etce-test publish --logdirectory /tmp 04.templates /tmp/04.templates
+Publishing 04.templates to /tmp/04.templates
+Processing template directory "node.tpl" for etce_index=1 and destination=/tmp/04.templates/node-001
+Processing template directory "node.tpl" for etce_index=2 and destination=/tmp/04.templates/node-002
+Processing template directory "node.tpl" for etce_index=3 and destination=/tmp/04.templates/node-003
+Processing template directory "node.tpl" for etce_index=4 and destination=/tmp/04.templates/node-004
+Processing template directory "node.tpl" for etce_index=5 and destination=/tmp/04.templates/node-005
+Processing template directory "node.tpl" for etce_index=6 and destination=/tmp/04.templates/node-006
+Processing template directory "node.tpl" for etce_index=7 and destination=/tmp/04.templates/node-007
+Processing template directory "node.tpl" for etce_index=8 and destination=/tmp/04.templates/node-008
+Processing template directory "node.tpl" for etce_index=9 and destination=/tmp/04.templates/node-009
+Processing template directory "node.tpl" for etce_index=10 and destination=/tmp/04.templates/node-010
+
+[etceuser@host]$ tree -d /tmp/04.templates
+/tmp/04.templates
+|__ helper
+|__ node-001
+|__ node-002
+|__ node-003
+|__ node-004
+|__ node-005
+|__ node-006
+|__ node-007
+|__ node-008
+|__ node-009
+|__ node-010
+|__ steps.xml
+|__ test.xml
+
+11 directories, 2 files
+```
+
+The output has the generated host subdirectories we expect.
+Let's also look at `test.xml` in the output directory:
+
+```
+[etceuser@host]$ cat /tmp/04.templates.xml
+<test><name>04.templates</name>
+
+  <description>
+    emane-tutorial demonstration 3 in ETCE Test Directory format
+    and using templates.
+  </description>
+
+  </test>
+```
+
+It's a minor point, but, the `overlays` and `templates` section doesn't
+appear in the published `test.xml` - they've already been consumed.
+This insures the result directory is still a valid ETCE Test Directory:
+
+```
+[etceuser@host]$ etce-test list -v /tmp/04.templates
+------------
+04.templates
+------------
+location:
+        /tmp/04.templates
+description:
+
+    emane-tutorial demonstration 3 in ETCE Test Directory format
+    and using templates.
+
+overlays:
+```
+
+Recall that our current demo is the same as
+[03.emane](https://github.com/adjacentlink/python-etce-tutorial/wiki/Demonstration-3)
+but rewritten to take advantage of templates. To be certain we've
+pared down the original correctly, let's publish it too and compare
+the results:
+
+```
+[etceuser@host]$ etce-test publish --logdirectory /tmp 03.emane /tmp/03.emane
+Publishing 03.emane to /tmp/03.emane
+
+[etceuser@host]$ diff -rq /tmp/03.emane /tmp/04.templates
+Files /tmp/03.emane/test.xml and /tmp/04.templates/test.xml differ
+
+[etceuser@host]$ diff /tmp/03.emane/test.xml /tmp/04.templates/test.xml
+1c1
+< <test><name>03.emane</name>
+---
+> <test><name>04.templates</name>
+4c4,5
+<     emane-tutorial demonstration 3 in ETCE Test Directory format.
+---
+>     emane-tutorial demonstration 3 in ETCE Test Directory format
+>     and using templates.
+7c8
+< </test>
+---
+>   </test>
+```
+
+The first diff only lists the files that differ - there is only one,
+`test.xml`.  The second diff makes clear that the `name` and
+`description` are the only differences there. The published
+tests are identical otherwise.
+
+
+## Activity 3 - Miscellany
+
+
+
+* `overlay` and `overlaylist` as children of `templates`.
+* `directory` and `file` have optional indices attributes whose values
+  can be a subset of the `templates` indices.
+* `hostname_format` optional attribute to override the default naming.
+* `separator`
+
+
+
+## Activity 4 - Run The Demo
 
