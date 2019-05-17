@@ -98,7 +98,7 @@ variable names that will require values to convert the file into
 usable form - to change the mako templates into text. These are
 the names listed in the summary.
 
-Where do we specify the variable values? In `test.xml`. Here is
+Where do we specify variable values? In `test.xml`. Here is
 `04.templates/test.xml`:
 
 ```XML
@@ -122,6 +122,42 @@ Where do we specify the variable values? In `test.xml`. Here is
   </templates>
 </test>
 ```
+
+The new file adds an `overlays` and `templates` section to what we've
+seen previously. And we see three of our variables listed there.
+
+The `overlays` and `templates` sections are independent - one can
+exist without the other. `overlays` strictly contains one or more
+`overlay` elements, each of which assigns a value to the named
+variable. Template variables defined here are visible to every file in
+the Test Directory. In our current example, an `eventservicedevice`
+mako template can be found in both the helper and node.tpl
+directories:
+
+```
+[etceuser@host]$ grep -R eventservicedevice 04.templates/*
+04.templates/helper/eventservice.xml:  <param name="eventservicedevice" value="${eventservicedevice}"/>
+04.templates/node.tpl/platform.xml:  <param name="eventservicedevice" value="${eventservicedevice}"/>
+04.templates/node.tpl/eventdaemon.xml:  <param name="eventservicedevice" value="${eventservicedevice}"/>
+04.templates/test.xml:    <overlay name="eventservicedevice" value="backchan0"/>
+```
+
+When the test is run, these will be replaced with the overlay value
+`backchan0`.
+
+`templates` requires more explanation. The `templates` element
+requires a value for its `indices` attribute. `indices` is a list of
+one or more numbers separated by ',' or '-'. `indices` defines the
+list of values that the reserved variable `etce_index` will take when
+publishing the test. Some examples:
+
+|`indices` | `etce_index` values  |
+|----------|----------------------|
+| 1-10     | 1,2,3,4,5,6,7,8,9,10 |
+| 1-4,7    | 1,2,3,4,7            |
+| 1,4,7    | 1,4,7                |
+| 1-4,6-10 | 1,2,3,4,6,7,8,9,10   |
+
 
 
 ## Activity 2 - Publishing a Test
