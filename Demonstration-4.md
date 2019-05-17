@@ -382,7 +382,7 @@ items worth knowing:
    descendants of the `templates` element where they are visible to
    all of the directories and files generated from indices. This makes
    sense when the values are shared by more than one `directory` or
-   `template`.
+   `file` element.
 * The `directory` and `file` elements beneath `templates` both have an
   optional indices attribute whose value must be a subset of the
   templates `indices` attribute value. The associated directory or
@@ -392,15 +392,15 @@ items worth knowing:
   through `node-004` are generated.  The `overlaylist` child for
   `mgen_flow` would need to be adjusted accordingly to have only four
   values.
-* `directory` and `file` elements also have an optional
-  `hostname_format` attribute.  This attribute overrides the default
-  we saw in our example, where the index value is appended to the
-  template directory name to form the `etce_hostname`
-  value. `hostname_format` is usually a mako string template that
-  contains `etce_index` and formats it into an alternate name.
-  `hostname_format="node-${'%02d' % etce_index}"` would generate
-  the same names we had here, but with the index field changed to
-  two characters: `node-01`, 'node-02', etc.
+* `directory` and `file` elements have an optional `hostname_format`
+  attribute.  This attribute overrides the default `etce_hostname`
+  format we saw in our example, where the index value is appended to
+  the template directory name as a three digit field.
+  `hostname_format` is usually a mako string that contains
+  `etce_index` and formats it into an alternate name.
+  `hostname_format="node-${'%02d' % etce_index}"` would generate the
+  same names we had here, but with the index field changed to two
+  characters: `node-01`, 'node-02', etc.
 * `overlay` ane `overlaylist` elements have an optional `type`
    attribute that must be one of `string`, `bool`, `int` or
    `float`. When `type` is not specified, ETCE tries to infer the type
