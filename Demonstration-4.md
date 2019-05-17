@@ -371,20 +371,52 @@ The first diff is recursive and only lists the files that differ -
 tests are identical otherwise.
 
 
-## Activity 3 - Miscellany
+## Activity 3 - `test.xml` Miscellany
 
+Although our example `test.xml` file has grown from previous
+demonstrations, it still does not contain every available attribute or
+capture every possible element ordering. Here we collect a few
+items worth knowing:
 
-
-* `overlay` and `overlaylist` as children of `templates`.
-* `directory` and `file` have optional indices attributes whose values
-  can be a subset of the `templates` indices.
-* `hostname_format` optional attribute to override the default naming.
-* `separator`
-
+* `overlay` and `overlaylist` elements may be placed as direct
+   descendants of the `templates` element where they are visible to
+   all of the directories and files generated from indices. This makes
+   sense when the values are shared by more than one `directory` or
+   `template`.
+* The `directory` and `file` elements beneath `templates` both have an
+  optional indices attribute whose value must be a subset of the
+  templates `indices` attribute value. The associated directory or
+  file is only generated using the restricted subset. As an example -
+  if the directory element above contained the attribute
+  `indices="1-4"` then only the output subdirectories `node-001`
+  through `node-004` are generated.  The `overlaylist` child for
+  `mgen_flow` would need to be adjusted accordingly to have only four
+  values.
+* `directory` and `file` elements also have an optional
+  `hostname_format` attribute.  This attribute overrides the default
+  we saw in our example, where the index value is appended to the
+  template directory name to form the `etce_hostname`
+  value. `hostname_format` is usually a mako string template that
+  contains `etce_index` and formats it into an alternate name.
+  `hostname_format="node-${'%02d' % etce_index}"` would generate
+  the same names we had here, but with the index field changed to
+  two characters: `node-01`, 'node-02', etc.
+* `overlay` ane `overlaylist` elements have an optional `type`
+   attribute that must be one of `string`, `bool`, `int` or
+   `float`. When `type` is not specified, ETCE tries to infer the type
+   of the value by converting the string to a more restrictive type.
+   It attempts this in order `int`, `float`, `bool` and finally `string`.
+   The `type` field is useful when the inference doesn't work as expected.
+   For example, an overlay value of `000346` that represents a fixed
+   width integer string will be converted to an integer and lose
+   the desired formatting. `type="string"` will prevent this.
+* `overlaylist` has an optional `separator` attribute that sets the
+  character used to delineate the multiple items in `values`. The default
+  is `,`. This can be used to delineate values that contain a comma.
 
 
 ## Activity 4 - Run The Demo
 
-As we shown above, our current demo publishes to the identical
+As shown above, our current demo publishes to the identical
 form as the previous one (save for comments). Feel free to
 run it and check that the results are the same.
