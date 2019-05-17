@@ -177,14 +177,14 @@ for template directories. For each `etce_index`:
   `etce_hostname` value. This becomes the target directory for the
   following steps.
 * For each file in `node.tpl`, ETCE copies the file to the target
-  directory replacing the mako template strings with text based
-  on the set of variable values. The values available are the reserved
-  variables `etce_index`, `etce_hostname` and `etce_logpath`,
-  the values specified in the `test.xml` overlay section and the values
-  specified as child `overlay` and `overlaylist` values to the `directory`
-  element.
+  directory replacing the mako template strings with text based on the
+  available variable values. These are the reserved variables
+  `etce_index`, `etce_hostname` and `etce_log_path`, the values
+  specified in the `overlays` section of `test.xml` and the values
+  specified as child `overlay` and `overlaylist` values to the
+  `directory` element.
 
-Here is the `directory` piece of `test.xml` once more:
+Here is the `directory` snippet of `test.xml` once more:
 
 ```XML
     <directory name="node">
@@ -192,6 +192,35 @@ Here is the `directory` piece of `test.xml` once more:
       <overlaylist name="mgen_flow" values="1,2,3,4,5,6,7,8,9,10"/>
     </directory>
 ```
+
+`rtsthreshold` and `mgen_flow` variables are only visible to the
+`node.tpl` directory - they would not be available for substitution
+for a second template directory unless repeated as children of that
+`directory` element. Other than this restricted visibility,
+`rtsthreshold` behaves the same as for values from the `overlays`
+section - it has a fixed value of `0` for all the directories
+generated from `node.tpl`.  `mgen_flow` is an `overlaylist` which
+behaves much like an array in programming.  The multiple values,
+separated by ',', align one-to-one with the values taken by
+`etce_index`. The number of values for both must agree.
+
+Let's summarize this in a table that shows the collection
+of variable values used to generate each output directory from `node.tpl`
+
+| `etce_index` | `etce_hostname` | `etce_log_path` | `eventservicedevice` | `rtsthreshold` | `mgen_flow ` |
+|--------------|-----------------|-----------------|----------------------|----------------|--------------|
+|  1           | node-001        | OUTDIR/node-001 | backchan0            | 0              |  1           |
+|  2           | node-002        | OUTDIR/node-002 | backchan0            | 0              |  2           |
+|  3           | node-003        | OUTDIR/node-003 | backchan0            | 0              |  3           |
+|  4           | node-004        | OUTDIR/node-004 | backchan0            | 0              |  4           |
+|  5           | node-005        | OUTDIR/node-005 | backchan0            | 0              |  5           |
+|  6           | node-006        | OUTDIR/node-006 | backchan0            | 0              |  6           |
+|  7           | node-007        | OUTDIR/node-007 | backchan0            | 0              |  7           |
+|  8           | node-008        | OUTDIR/node-008 | backchan0            | 0              |  8           |
+|  9           | node-009        | OUTDIR/node-009 | backchan0            | 0              |  9           |
+| 10           | node-010        | OUTDIR/node-010 | backchan0            | 0              | 10           |
+
+
 
 ## Activity 2 - Publishing a Test
 
