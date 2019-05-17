@@ -264,9 +264,10 @@ to someone not using ETCE.
 The basic form of `publish` takes an input Test Directory and an
 output directory to place the translated results. `publish` also has
 an optional `logdirectory` argument to use for the node indenpendent
-part of the `etce_log_path` during translation instead of the
-auto-generated name used when running the test. Let's publish the
-current demo directory and peak at the result:
+part of the `etce_log_path` variable during translation. The
+auto-generated path containing the timestamp doesn't usually make
+sense when publishing by hand.  Let's publish the current demo
+directory and peak at the result:
 
 ```
 [etceuser@host]$ etce-test publish --logdirectory /tmp 04.templates /tmp/04.templates
@@ -282,7 +283,7 @@ Processing template directory "node.tpl" for etce_index=8 and destination=/tmp/0
 Processing template directory "node.tpl" for etce_index=9 and destination=/tmp/04.templates/node-009
 Processing template directory "node.tpl" for etce_index=10 and destination=/tmp/04.templates/node-010
 
-[etceuser@host]$ tree -d /tmp/04.templates
+[etceuser@host]$ tree -L 1 /tmp/04.templates
 /tmp/04.templates
 |__ helper
 |__ node-001
@@ -302,10 +303,10 @@ Processing template directory "node.tpl" for etce_index=10 and destination=/tmp/
 ```
 
 The output has the generated host subdirectories we expect.
-Let's also look at `test.xml` in the output directory:
+Let's also look at `test.xml` in the output:
 
 ```
-[etceuser@host]$ cat /tmp/04.templates.xml
+[etceuser@host]$ cat /tmp/04.templates/test.xml
 <test><name>04.templates</name>
 
   <description>
@@ -317,7 +318,7 @@ Let's also look at `test.xml` in the output directory:
 ```
 
 It's a minor point, but, the `overlays` and `templates` section doesn't
-appear in the published `test.xml` - they've already been consumed.
+appear in the published `test.xml` - they've been consumed.
 This insures the result directory is still a valid ETCE Test Directory:
 
 ```
@@ -364,9 +365,9 @@ Files /tmp/03.emane/test.xml and /tmp/04.templates/test.xml differ
 >   </test>
 ```
 
-The first diff only lists the files that differ - there is only one,
-`test.xml`.  The second diff makes clear that the `name` and
-`description` are the only differences there. The published
+The first diff is recursive and only lists the files that differ -
+`test.xml` is the only one.  Diffing those two files shows that the
+`name` and `description` are the only differences. The published
 tests are identical otherwise.
 
 
@@ -384,3 +385,6 @@ tests are identical otherwise.
 
 ## Activity 4 - Run The Demo
 
+As we shown above, our current demo publishes to the identical
+form as the previous one (save for comments). Feel free to
+run it and check that the results are the same.
