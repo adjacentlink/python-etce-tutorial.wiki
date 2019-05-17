@@ -20,7 +20,83 @@ indicates templates to ETCE and provides the template variable values
 for publishing the Test Directory to its final form.
 
 
-## Activity 1 - A Smaller Test Definition
+## Activity 1 - A Smaller Test Directory
+
+Here is our Demonstration 4 Test Directory:
+
+```
+[etceuser@host]$ tree 04.templates
+04.templates
+|__ doc
+|   |__ hostfile
+|   |__ lxcplan.xml
+|__ helper
+|   |__ eelgenerator.xml
+|   |__ eventservice.xml
+|   |__ otestpoint-broker.xml
+|   |__ scenario.eel
+|__ node.tpl
+|   |__ emaneshsnapshot.flag
+|   |__ eventdaemon.xml
+|   |__ gpsd.flag
+|   |__ gpsdlocationagent.xml
+|   |__ ieee80211abgmac.xml
+|   |__ ieee80211abgnem.xml
+|   |__ ieee80211pcr.xml
+|   |__ mgen.script
+|   |__ olsrd.conf
+|   |__ otestpointd.xml
+|   |__ otestpoint-recorder.xml
+|   |__ platform.xml
+|   |__ probe-emane-ieee80211abg.xml
+|   |__ probe-emane-physicallayer.xml
+|   |__ probe-emane-virtualtransport.xml
+|   |__ transvirtual.xml
+|__ steps.xml
+|__ test.xml
+```
+
+The main change we see from the previous demo is that the ten node
+directories in `03.emane` are replaced by one directory `node.tpl`.
+The `tpl` suffix indicates that `node.tpl` is a **Template
+Directory**. ETCE will treat every file in `node.tpl` as a file
+containing mako template strings that require values for publishing.
+
+Let's also the list the test summary to look for changes:
+
+```
+[etceuser@host]$ etce-test list -v 04.templates
+------------
+04.templates
+------------
+location:
+        04.templates
+description:
+
+    emane-tutorial demonstration 3 in ETCE Test Directory format
+    and using templates.
+
+overlays:
+        etce_hostname
+        etce_index
+        etce_log_path
+        eventservicedevice
+        mgen_flow
+        rtsthreshold
+```
+
+The important difference from the last demo is the expanded `overlays`
+section. In addition to the `etce_log_path` variable we saw there, we
+have five new ones: `etce_hostname`, `etce_index`,
+`eventservicedevice`, `mgen_flow` and `rtsthreshold`.
+
+ETCE generates the overlays summary listing by searching through the
+Test Directory files to find mako template strings. Recall these are
+Python code snippets enclosed by a leading dollar sign and squiggly
+braces - `${some Python code here}`. Each name requires a value to
+publish the Test into usable form - to convert the mako templates into
+text.
+
 
 ## Activity 2 - Publishing a Test
 
