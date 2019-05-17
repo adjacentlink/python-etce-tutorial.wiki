@@ -403,16 +403,18 @@ items worth knowing:
   characters: `node-01`, 'node-02', etc.
 * `overlay` ane `overlaylist` elements have an optional `type`
    attribute that must be one of `string`, `bool`, `int` or
-   `float`. When `type` is not specified, ETCE tries to infer the type
-   of the value by converting the string to a more restrictive type.
-   It attempts this in order `int`, `float`, `bool` and finally `string`.
-   The `type` field is useful when the inference doesn't work as expected.
-   For example, an overlay value of `000346` that represents a fixed
-   width integer string will be converted to an integer and lose
-   the desired formatting. `type="string"` will prevent this.
+   `float`. When `type` is not specified, ETCE tries to infer the
+   value type by converting the string to a more restrictive type.  It
+   attempts this in order `int`, `float`, `bool` and finally `string`.
+   `bool` will be chosen when the value is `true` or `false`
+   regardless of capitalization.  The `type` field is useful when the
+   inference doesn't work as expected.  For example, an overlay value
+   of `000346` that represents a fixed width integer string will be
+   converted to an integer and lose the desired
+   formatting. `type="string"` will prevent this.
 * `overlaylist` has an optional `separator` attribute that sets the
   character used to delineate the multiple items in `values`. The default
-  is `,`. This can be used to delineate values that contain a comma.
+  is `,`. Use this to separate values that contain a comma.
 
 
 ## Activity 4 - Run The Demo
