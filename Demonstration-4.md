@@ -401,7 +401,7 @@ items worth knowing:
   `hostname_format="node-${'%02d' % etce_index}"` would generate the
   same names we had here, but with the index field changed to two
   characters: `node-01`, 'node-02', etc.
-* `overlay` ane `overlaylist` elements have an optional `type`
+* `overlay` and `overlaylist` elements have an optional `type`
    attribute that must be one of `string`, `bool`, `int` or
    `float`. When `type` is not specified, ETCE tries to infer the
    value type by converting the string to a more restrictive type.  It

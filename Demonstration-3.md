@@ -163,7 +163,7 @@ present in the host subdirectory (`/tmp/etce/current_test/HOST`). When
 writing a test, deciding which hosts run which applications boils down
 to placing the Wrapper input file in the appropriate host
 subdirectories of the Test Directory. The file names must match the
-name advertised by the Wrapper. We can condense this idea visually by
+name advertised by the Wrapper. We can visualize this idea by
 making a grid with steps on rows, hosts in columns, and an `x` mark at
 their intersection when the appropriate Wrapper input file exists in
 the host subdirectory. For this demo it looks like this:
