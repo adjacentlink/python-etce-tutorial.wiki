@@ -156,8 +156,8 @@ As `localhost` is the only participant in this first test, it is
 the only host subdirectory in this Test Directory. Later we'll see
 more complicated definitions.
 
-In the present case, `localhost` contains one file `hosts.args`. As we'll
-see, `host.args` corresponds to `utils.hello`, the single
+In the present case `localhost` contains one file, `hello.args`. As we'll
+see, `hello.args` corresponds to `utils.hello`, the single
 application we've specified to run in `steps.xml` for this test.
 
 ## Activity 3 - Run The Demo
