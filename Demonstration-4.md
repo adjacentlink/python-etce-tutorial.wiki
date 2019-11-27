@@ -263,7 +263,7 @@ to someone not using ETCE.
 
 The basic form of `publish` takes an input Test Directory and an
 output directory to place the translated results. `publish` also has
-an optional `logdirectory` argument to use for the node indenpendent
+an optional `logdirectory` argument to use for the node independent
 part of the `etce_log_path` variable during translation. The
 auto-generated path containing the timestamp doesn't usually make
 sense when publishing by hand.  Let's publish the current demo

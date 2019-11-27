@@ -9,7 +9,7 @@ host. To do so, we'll introduce `etce-lxc` and the **ETCE LXC Plan
 File** for creating networks of LXC containers and [Linux
 bridges](https://wiki.linuxfoundation.org/networking/bridge). The LXC
 Plan File leverages [mako](https://www.makotemplates.org/) templates
-for compactly parametrizing configuration values that vary across
+for compactly parameterizing configuration values that vary across
 containers.
 
 2. Many Wrappers expose configuration arguments that can be set at run
@@ -24,9 +24,9 @@ ETCE executes applications on test hosts over SSH. Whether the host is
 real, virtual, local or remote, if ETCE can connect to the target user
 account via public key authentication, it can use the host in tests.
 
-The evolution of servers towards architectures containg dozens of CPUs
+The evolution of servers towards architectures containing dozens of CPUs
 means that ETCE can orchestrate relatively complex EMANE emulations on
-a single machine or two. Virtualization is the key to this, and
+a single machine or two. Virtualization is the key to this and
 light-weight LXC containers are a favorite option.
 
 `etce-lxc` eases the task of setting up LXC networks. Given a
@@ -69,7 +69,7 @@ The corresponding LXC Plan File is `02.hello_lxc/doc/lxcplan.xml`:
             <parameter name="lxc.tty" value="1"/>
             <parameter name="lxc.pts" value="128"/>
             <parameter name="lxc.console" value="none"/>
-            <parameter name="lxc.mount.auto" value="proc sys cgroup"/>
+            <parameter name="lxc.mount.auto" value="proc sys"/>
           </parameters>
           <interfaces>
             <interface bridge="br.ctl" hosts_entry_ipv4="${lxc_name}">
@@ -200,7 +200,7 @@ lxc.utsname=node-001
 lxc.tty=1
 lxc.pts=128
 lxc.console=none
-lxc.mount.auto=proc sys cgroup
+lxc.mount.auto=proc sys
 
 # br.ctl interface
 lxc.network.type=veth

@@ -1,26 +1,23 @@
 ## Purpose
 
-Demonstration 3 breaks from the first two toy demos and moves towards
-ETCEs reason for being - to make writing and running EMANE emulations
-easier. The list of project Wrappers in the last demonstration makes
-clear that wireless network emulation is ETCE's domain. Accordingly,
-in this demo we'll run [emane-tutorial demonstration
-3](https://github.com/adjacentlink/emane-tutorial/wiki/Demonstration-3)
+Demonstration 3 moves towards ETCEs main purpose - to make writing and
+running EMANE emulations easier. Accordingly, in this demo we'll run
+[emane-tutorial demonstration 3](https://github.com/adjacentlink/emane-tutorial/wiki/Demonstration-3)
 using ETCE. We'll focus on these things:
 
 1. The Demonstration 3 Test Directory, `03.emane`, is deliberately
-   layed out in what might descriptively be called *published* form -
+   laid out in what might descriptively be called *published* form -
    all of the participant host subdirectories are present and each
-   contains all of the configuration files used in the Test, nothing
+   contains all of the configuration files used in the Test. Nothing
    needs to be generated. We'll examine this form to emphasize the
    interconnection between the Test steps, input files and
    host directories and the way the Test runs. Just viewing a Test
-   Directory in this format gives a reasonable impression of what's
+   Directory in this format gives a rough idea of what's
    happening in the test.
 
 2. The **ETCE Plan File** for this demonstration adds a new section,
    `containertemplates`, that can help to reduce duplication by
-   building container configuration incrementally through inheritence.
+   building container configuration incrementally through inheritance.
    We'll compare this with the Plan File seen previously.
 
 
@@ -101,7 +98,7 @@ transvirtual.xml
 
 Also recall that the `steps.xml` file defines a sequence of Wrapper
 calls, broken into user defined steps, that make up the test. Our
-current Steps File is more intersting than in the previous demos:
+current Steps File is more interesting than in the previous demos:
 
 
 ```XML
@@ -208,7 +205,7 @@ every host directory.  We can see it here in `node-003/gpsdlocationagent.xml`:
 
 `etce_log_path` is a reserved ETCE template variable that gets filled
 in with the host output directory name generated at the time the
-test is run. We'll look more closely at using template stringe in
+test is run. We'll look more closely at using template strings in
 Test Directory definitions in the next demo.
 
 
@@ -225,7 +222,7 @@ Test Directory definitions in the next demo.
         <parameter name="lxc.tty" value="1"/>
         <parameter name="lxc.pts" value="128"/>
         <parameter name="lxc.console" value="none"/>
-        <parameter name="lxc.mount.auto" value="proc sys cgroup"/>
+        <parameter name="lxc.mount.auto" value="proc sys"/>
       </parameters>
       <interfaces>
         <interface bridge="br.ctl" hosts_entry_ipv4="${lxc_name}">
@@ -458,8 +455,6 @@ The `olsrlinkview.py` script in included in
 `python-etce-tutorial/scripts`. In a second terminal, run it and
 verify you see the same results as described in the EMANE Tutorial
 version of the demo.
-
-Screenshot here
 
 In the first terminal, exit the test by issuing SIGQUIT (`Ctrl` + `\') and then running `stop_demo.sh`.
 
