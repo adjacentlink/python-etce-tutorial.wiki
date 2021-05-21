@@ -76,7 +76,6 @@ The corresponding LXC Plan File is `02.hello_lxc/doc/lxcplan.xml`:
               <parameter name="lxc.network.type" value="veth"/>
               <parameter name="lxc.network.name" value="backchan0"/>
               <parameter name="lxc.network.flags" value="up"/>
-              <parameter name="lxc.network.hwaddr" value="02:00:${'%02x' % lxc_index}:01:00:${'%02x' % lxc_index}"/>
               <parameter name="lxc.network.ipv4" value="10.76.0.${lxc_index}/16"/>
               <parameter name="lxc.network.veth.pair" value="veth.ctl.${lxc_index}"/>
             </interface>
@@ -205,7 +204,6 @@ lxc.mount.auto=proc sys
 # br.ctl interface
 lxc.network.type=veth
 lxc.network.flags=up
-lxc.network.hwaddr=02:00:01:01:00:01
 lxc.network.ipv4=10.76.0.1/16
 lxc.network.name=backchan0
 lxc.network.veth.pair=veth.ctl.1
