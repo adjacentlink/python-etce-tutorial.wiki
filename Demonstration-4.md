@@ -270,7 +270,7 @@ sense when publishing by hand.  Let's publish the current demo
 directory and peak at the result:
 
 ```
-[etceuser@host]$ etce-test publish --logdirectory /tmp 04.templates /tmp/04.templates
+[etceuser@host]$ etce-test publish 04.templates /tmp/04.templates
 Publishing 04.templates to /tmp/04.templates
 Processing template directory "node.tpl" for etce_index=1 and destination=/tmp/04.templates/node-001
 Processing template directory "node.tpl" for etce_index=2 and destination=/tmp/04.templates/node-002
