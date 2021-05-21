@@ -195,23 +195,22 @@ that are generated in the context of `lxc_index=1` and
 
 ```
 [etceuser@host]$ cat /tmp/etce/lxcroot/node-001/config
-lxc.utsname=node-001
-lxc.tty=1
-lxc.pts=128
-lxc.console=none
+lxc.uts.name=node-001
+lxc.tty.max=1
+lxc.pty.max=128
+lxc.console.path=none
 lxc.mount.auto=proc sys
 
 # br.ctl interface
-lxc.network.type=veth
-lxc.network.flags=up
-lxc.network.ipv4=10.76.0.1/16
-lxc.network.name=backchan0
-lxc.network.veth.pair=veth.ctl.1
-lxc.network.link=br.ctl
+lxc.net.0.type=veth
+lxc.net.0.flags=up
+lxc.net.0.ipv4.address=10.76.0.1/16
+lxc.net.0.name=backchan0
+lxc.net.0.veth.pair=veth.ctl.1
+lxc.net.0.link=br.ctl
 
 # loopback interface
-lxc.network.type=empty
-lxc.network.flags=up
+lxc.net.1.type=empty
 ```
 
 Comparing the Plan File to the resulting configuration, there are
